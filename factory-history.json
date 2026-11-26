@@ -2272,5 +2272,112 @@
         "status": "PASS"
       }
     ]
+  },
+  {
+    "category": "systems-tool",
+    "commit_hash": null,
+    "cycle": "cycle-20261126T113432Z",
+    "date": "2026-11-26",
+    "keywords": [
+      "systems-engineering",
+      "file-system",
+      "storage-engine",
+      "c11",
+      "block-allocation",
+      "journaling",
+      "deduplication",
+      "b-plus-tree",
+      "crash-safety"
+    ],
+    "major_features": [
+      "Custom block allocator managing fixed-size storage partitions with bitmap free-space tracking",
+      "On-disk B+Tree inode index mapping file paths to block pointer arrays",
+      "Cryptographic block deduplication engine using SHA-256 content hashing to eliminate redundant blocks",
+      "Transparent block compression subsystem compressing individual disk pages before allocation",
+      "Write-ahead journaling log providing crash-safe atomicity for multi-block directory updates",
+      "Sparse file allocation engine handling unallocated holes without consuming physical disk sectors",
+      "Hierarchical directory lookup parser supporting nested path traversal and hard link resolution",
+      "Fault-injection test suite simulating power cuts, truncated files, and damaged block bitmaps"
+    ],
+    "name": "StellarFS",
+    "problem": "Standard user-space file systems rely on heavy kernel modules or lack robust copy-on-write structural sharing, transparent block deduplication, and crash-safe transactional journaling.",
+    "purpose": "A zero-dependency, user-space virtual file system and storage container written in C11. It implements a custom block allocator, an on-disk B+Tree inode index, cryptographic block-level deduplication using SHA-256 digests, transparent LZ4-style block compression, a multi-version crash-safe journaling log, sparse file mapping, hierarchical directory trees, and an exhaustive fault-injection test runner.",
+    "quality_score": 100,
+    "report_path": "reports/2026-11-26-113432-stellar-fs.json",
+    "slug": "stellar-fs",
+    "technology": "C11",
+    "validation_profile": "hard-systems-v1",
+    "validation_summary": [
+      {
+        "command": [
+          "factory",
+          "static-product-check"
+        ],
+        "status": "PASS"
+      },
+      {
+        "command": [
+          "cc",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic",
+          "-I",
+          "src",
+          "src/engine.c",
+          "tests/test_engine.c",
+          "-o",
+          "build/test_engine"
+        ],
+        "status": "PASS"
+      },
+      {
+        "command": [
+          "./build/test_engine"
+        ],
+        "status": "PASS"
+      },
+      {
+        "command": [
+          "cc",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic",
+          "-I",
+          "src",
+          "src/engine.c",
+          "tests/test_integration.c",
+          "-o",
+          "build/test_integration"
+        ],
+        "status": "PASS"
+      },
+      {
+        "command": [
+          "./build/test_integration"
+        ],
+        "status": "PASS"
+      },
+      {
+        "command": [
+          "cc",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic",
+          "-I",
+          "src",
+          "src/engine.c",
+          "src/main.c",
+          "-o",
+          "build/app"
+        ],
+        "status": "PASS"
+      }
+    ]
   }
 ]

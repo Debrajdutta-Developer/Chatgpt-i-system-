@@ -1,0 +1,383 @@
+{
+  "candidate_ideas": [
+    {
+      "category": "systems-tool",
+      "keywords": [
+        "systems-engineering",
+        "file-system",
+        "storage-engine",
+        "c11",
+        "block-allocation",
+        "journaling",
+        "deduplication",
+        "b-plus-tree",
+        "crash-safety"
+      ],
+      "major_features": [
+        "Custom block allocator managing fixed-size storage partitions with bitmap free-space tracking",
+        "On-disk B+Tree inode index mapping file paths to block pointer arrays",
+        "Cryptographic block deduplication engine using SHA-256 content hashing to eliminate redundant blocks",
+        "Transparent block compression subsystem compressing individual disk pages before allocation",
+        "Write-ahead journaling log providing crash-safe atomicity for multi-block directory updates",
+        "Sparse file allocation engine handling unallocated holes without consuming physical disk sectors",
+        "Hierarchical directory lookup parser supporting nested path traversal and hard link resolution",
+        "Fault-injection test suite simulating power cuts, truncated files, and damaged block bitmaps"
+      ],
+      "name": "StellarFS",
+      "pain": "Developers experimenting with custom file system architectures must interface with complex OS-specific FUSE bindings or write unsafe disk-allocation logic from scratch.",
+      "problem": "Standard user-space file systems rely on heavy kernel modules or lack robust copy-on-write structural sharing, transparent block deduplication, and crash-safe transactional journaling.",
+      "slug": "stellar-fs",
+      "solution": "A zero-dependency, user-space virtual file system and storage container written in C11. It implements a custom block allocator, an on-disk B+Tree inode index, cryptographic block-level deduplication using SHA-256 digests, transparent LZ4-style block compression, a multi-version crash-safe journaling log, sparse file mapping, hierarchical directory trees, and an exhaustive fault-injection test runner.",
+      "target_user": "Systems Engineers & Storage Architects",
+      "technology": "C11",
+      "verification": "Deterministic integration suite injecting bit-flip corruptions, power failures mid-journal-write, and out-of-space allocations to verify recovery invariants."
+    },
+    {
+      "category": "compiler",
+      "keywords": [
+        "systems-engineering",
+        "interpreter",
+        "bytecode-vm",
+        "python-312",
+        "garbage-collection",
+        "lexical-scoping",
+        "ast-parser",
+        "closures",
+        "repl"
+      ],
+      "major_features": [
+        "Custom regex lexer tokenizing source files into identifiable syntactic categories with position tracking",
+        "Recursive-descent parser constructing an explicit Abstract Syntax Tree (AST) with precedence handling",
+        "Static scope analyzer resolving lexical environments and capturing upvalues for nested closures",
+        "Bytecode compiler translating AST nodes into a dense, linear sequence of custom virtual instructions",
+        "Register-based virtual machine executing bytecode instructions with an explicit call-stack frame layout",
+        "Precise mark-and-sweep garbage collector tracing heap-allocated objects and reclaiming unreferenced memory",
+        "Native function binding interface allowing host Python routines to be invoked directly from bytecode",
+        "Interactive Read-Eval-Print Loop (REPL) supporting multi-line expression evaluation and stack dumps"
+      ],
+      "name": "AetherScript Interpreter",
+      "pain": "Writing a custom language interpreter from scratch usually requires complex external parsing libraries and error-prone manual memory management.",
+      "problem": "High-level language runtimes obscure lexical analysis, stack frame manipulation, and custom garbage collection mechanics, making it difficult to study dynamic scoping and bytecode execution loops.",
+      "slug": "aetherscript-interpreter",
+      "solution": "A zero-dependency expression-oriented scripting language interpreter and bytecode compiler written in Python 3.12. It features a custom lexer, a recursive-descent parser producing an explicit Abstract Syntax Tree (AST), a static scope analyzer resolving lexical closures, a bytecode compiler emitting dense instructions, a register-based virtual machine execution engine, a precise mark-and-sweep garbage collector, a native function foreign-function interface (FFI), and an interactive REPL environment.",
+      "target_user": "Compiler Engineers & Language Runtime Developers",
+      "technology": "Python 3.12",
+      "verification": "Comprehensive test suite verifying closure captures, garbage collection root tracing, syntax error recovery, and execution trace determinism."
+    },
+    {
+      "category": "systems-tool",
+      "keywords": [
+        "systems-engineering",
+        "networking",
+        "tcp-ip",
+        "java-21",
+        "transport-layer",
+        "congestion-control",
+        "packet-parser",
+        "virtual-network",
+        "routing-table"
+      ],
+      "major_features": [
+        "Custom Ethernet frame and IPv4 packet parser operating directly on raw byte buffers",
+        "Longest-Prefix Match (LPM) routing table lookup engine implemented using compressed trie structures",
+        "Reliable transport layer implementing sliding-window flow control and selective acknowledgment (SACK)",
+        "Congestion control state machine incorporating slow-start, congestion avoidance, and fast recovery loops",
+        "Non-blocking I/O multiplexer utilizing Java 21 Selector and SocketChannel primitives",
+        "Virtual network interface simulation harness supporting loopback packet injection and bridging",
+        "Deterministic network delay and jitter emulator injecting configurable latency profiles",
+        "Comprehensive traffic metrics collector logging packet loss ratios, retransmissions, and throughput"
+      ],
+      "name": "VortexRoute Engine",
+      "pain": "Simulating network partitions, packet jitter, and sliding-window flow control requires complex containerized setups or fragile shell scripts.",
+      "problem": "Userspace network stacks and custom transport protocols are difficult to test deterministically because they depend on unpredictable OS socket behavior and live network interfaces.",
+      "slug": "vortexroute-engine",
+      "solution": "A zero-dependency userspace transport protocol stack and packet routing simulator written in Java 21. It implements a custom Ethernet and IPv4 packet parser, a Longest-Prefix Match (LPM) routing table using compressed tries, a reliable sliding-window transport layer with selective acknowledgments (SACK), a congestion control state machine (slow-start and congestion avoidance), a non-blocking I/O multiplexer using Java 21 Selector channels, a virtual loopback network interface bridge, and a deterministic packet jitter emulator.",
+      "target_user": "Networking Engineers & Systems Architects",
+      "technology": "Java 21",
+      "verification": "Unit test harness verifying retransmission timers, window sliding invariants, and packet drop recovery under simulated high-loss network links."
+    },
+    {
+      "category": "database",
+      "keywords": [
+        "systems-engineering",
+        "graph-database",
+        "java-21",
+        "cypher-parser",
+        "adjacency-list",
+        "mvcc",
+        "pathfinding",
+        "write-ahead-log",
+        "transactional-storage"
+      ],
+      "major_features": [
+        "Custom Cypher-subset parser producing an AST for node and edge mutations and queries",
+        "Compressed adjacency list storage engine utilizing direct byte buffers for high-speed traversal",
+        "Property map store with type-tagged variable-length attribute encoding",
+        "Bidirectional graph traversal engine supporting Breadth-First and Depth-First searches",
+        "Rule-based query optimizer generating execution plans from structural graph statistics",
+        "Multi-Version Concurrency Control (MVCC) for isolated concurrent graph updates and reads",
+        "Virtual Thread-based parallel pathfinding worker orchestrator utilizing Java 21 executors",
+        "Crash-recovery engine rebuilding adjacency indices from an append-only mutation journal"
+      ],
+      "name": "GraphiteDB",
+      "pain": "Building or studying graph storage engines requires navigating massive, undocumented enterprise codebases or pulling in heavy external dependency graphs.",
+      "problem": "Traditional relational databases struggle with multi-hop graph traversal queries, while dedicated graph databases often lack strict ACID transactional guarantees and crash-safe write-ahead logging.",
+      "slug": "graphite-db",
+      "solution": "A zero-dependency embedded property graph database engine written in Java 21. It features a custom Cypher-subset query parser, compressed adjacency list storage using direct byte buffers, a variable-length property map store, a bidirectional graph traversal engine (BFS/DFS), a rule-based query planner, Multi-Version Concurrency Control (MVCC) for isolated concurrent updates, a Virtual Thread-based parallel pathfinding worker pool, and a binary Write-Ahead Log (WAL) with crash recovery.",
+      "target_user": "Database Engineers & Backend Architects",
+      "technology": "Java 21",
+      "verification": "Concurrency test suite executing thousands of parallel graph mutations and pathfinding scans to ensure snapshot isolation and pointer integrity."
+    },
+    {
+      "category": "search-engine",
+      "keywords": [
+        "systems-engineering",
+        "search-engine",
+        "bm25",
+        "python-312",
+        "inverted-index",
+        "vector-search",
+        "lsh",
+        "rrf",
+        "information-retrieval"
+      ],
+      "major_features": [
+        "Inverted index builder with positional postings lists for phrase matching and term frequency tracking",
+        "Custom English Porter Stemmer and tokenizer implementing normalization and stop-word filtering",
+        "Sparse BM25 scoring engine calculating term frequency and inverse document frequency rankings",
+        "Dense vector index using Locality Sensitive Hashing (LSH) for high-dimensional cosine similarity search",
+        "Reciprocal Rank Fusion (RRF) rank merger combining lexical and vector results with configurable weights",
+        "On-disk binary serialization layout with CRC32 integrity verification for persistent indexes",
+        "Boolean query parser supporting nested AND, OR, and NOT operator combinations",
+        "Dynamic document update and deletion mechanics updating both sparse and dense indices in-place"
+      ],
+      "name": "OmniSearch Index",
+      "pain": "Implementing an inverted index, porter stemming, and locality-sensitive hashing from scratch requires significant algorithmic overhead.",
+      "problem": "Full-text search libraries are either massive external services or lack integrated hybrid ranking combining lexical BM25 scores with dense vector similarities.",
+      "slug": "omnisearch-index",
+      "solution": "A zero-dependency hybrid lexical and vector search engine written in Python 3.12. It includes an inverted index builder with positional postings lists, a custom Porter stemming tokenizer, a sparse BM25 scoring engine, a dense vector index using Locality Sensitive Hashing (LSH), a Reciprocal Rank Fusion (RRF) rank merger, a boolean query parser supporting nested operators, an on-disk binary serialization format with CRC32 integrity checks, and a dynamic document update engine.",
+      "target_user": "Search Engineers & Information Retrieval Specialists",
+      "technology": "Python 3.12",
+      "verification": "Regression test suite validating ranking precision, boolean query evaluation correctness, and index serialization round-trip integrity."
+    }
+  ],
+  "commit": null,
+  "cycle_id": "cycle-20261126T113432Z",
+  "discovery_mode": "gemini",
+  "dry_run": false,
+  "end_to_end_status": "PENDING",
+  "files_created": [
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    "README.md",
+    "project.json",
+    "src/engine.c",
+    "src/engine.h",
+    "src/main.c",
+    "tests/test_engine.c",
+    "tests/test_integration.c"
+  ],
+  "final_score": 100,
+  "final_status": "SUCCESS",
+  "known_limitations": [
+    "Gemini discovery reasons from model knowledge; the factory does not claim live market research or verified market demand.",
+    "A passing systems release proves the generated source compiled or byte-compiled and its factory-required unit/integration suites passed; it does not by itself prove production-scale reliability, security certification, or benchmark superiority.",
+    "Generated systems projects intentionally use standard-library-only Java 21, C11, or Python 3.12 profiles so validation can be deterministic and does not depend on unverifiable third-party packages.",
+    "Hard projects are scoped implementations of real mechanisms, not claims of complete compatibility with Redis, full SQL standards, industrial compilers, or frontier machine-learning systems unless the tests and documentation explicitly demonstrate that scope."
+  ],
+  "problem": "Standard user-space file systems rely on heavy kernel modules or lack robust copy-on-write structural sharing, transparent block deduplication, and crash-safe transactional journaling.",
+  "project_name": "StellarFS",
+  "project_path": "projects/stellar-fs",
+  "quality_scores": {
+    "correctness": 25,
+    "documentation": 10,
+    "feature_depth": 5,
+    "integration_testing": 13,
+    "real_problem": 10,
+    "reproducible_build": 10,
+    "systems_architecture": 15,
+    "unit_testing": 12
+  },
+  "reason": "project passed critical systems compilation/testing and the quality gate",
+  "rejected_candidate_ideas": [],
+  "release_threshold": 95,
+  "remote_status": "READY_FOR_WORKFLOW_COMMIT",
+  "repair_attempts": [
+    {
+      "action": "regenerated systems project with bounded validation feedback",
+      "attempt": 1,
+      "failure_classes": [
+        "BUILD_FAILURE",
+        "BUILD_FAILURE",
+        "BUILD_FAILURE"
+      ],
+      "summaries": [
+        "src/engine.c: In function \u2018sfs_mount\u2019:\nsrc/engine.c:161:22: error: implicit declaration of function \u2018strdup\u2019; did you mean \u2018strcmp\u2019? [-Wimplicit-function-declaration]\n  161 |     disk->filepath = strdup(filepath);\n      |                      ^~~~~~\n      |                      strcmp\nsrc/engine.c:161:20: error: assignment to \u2018char *\u2019 from \u2018int\u2019 makes pointer from integer without a cast [-Wint-conversion]\n  161 |     disk->filepath = strdup(filepath);\n      |                    ^",
+        "src/engine.c: In function \u2018sfs_mount\u2019:\nsrc/engine.c:161:22: error: implicit declaration of function \u2018strdup\u2019; did you mean \u2018strcmp\u2019? [-Wimplicit-function-declaration]\n  161 |     disk->filepath = strdup(filepath);\n      |                      ^~~~~~\n      |                      strcmp\nsrc/engine.c:161:20: error: assignment to \u2018char *\u2019 from \u2018int\u2019 makes pointer from integer without a cast [-Wint-conversion]\n  161 |     disk->filepath = strdup(filepath);\n      |                    ^",
+        "src/engine.c: In function \u2018sfs_mount\u2019:\nsrc/engine.c:161:22: error: implicit declaration of function \u2018strdup\u2019; did you mean \u2018strcmp\u2019? [-Wimplicit-function-declaration]\n  161 |     disk->filepath = strdup(filepath);\n      |                      ^~~~~~\n      |                      strcmp\nsrc/engine.c:161:20: error: assignment to \u2018char *\u2019 from \u2018int\u2019 makes pointer from integer without a cast [-Wint-conversion]\n  161 |     disk->filepath = strdup(filepath);\n      |                    ^"
+      ]
+    },
+    {
+      "action": "regenerated systems project with bounded validation feedback",
+      "attempt": 2,
+      "failure_classes": [
+        "BUILD_FAILURE",
+        "BUILD_FAILURE",
+        "BUILD_FAILURE"
+      ],
+      "summaries": [
+        "k_t *disk, sfs_inode_table_t *tbl) {\n      |                                    ^~~~~~~~~~\nsrc/engine.c:158:36: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  158 | static sf_error_t save_inode_table(sfs_disk_t *disk, const sfs_inode_table_t *tbl) {\n      |                                    ^~~~~~~~~~\nsrc/engine.c:165:27: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  165 | sf_error_t sfs_write_file(sfs_disk_t *disk, const char *path, const void *data, size_t size) {\n      |                           ^~~~~~~~~~\nsrc/engine.c:236:26: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  236 | sf_error_t sfs_read_file(sfs_disk_t *disk, const char *path, void *buf, size_t buf_size, size_t *out_size) {\n      |                          ^~~~~~~~~~\nsrc/engine.c:286:28: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  286 | sf_error_t sfs_delete_file(sfs_disk_t *disk, const char *path) {\n      |                            ^~~~~~~~~~\nsrc/engine.c:311:27: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  311 | sf_error_t sfs_list_files(sfs_disk_t *disk, char *names_buf, size_t buf_len) {\n      |                           ^~~~~~~~~~\nsrc/engine.c:329:34: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  329 | sf_error_t sfs_deduplicate_stats(sfs_disk_t *disk, uint32_t *unique_blocks, uint32_t *dedup_savings) {\n      |                                  ^~~~~~~~~~\nsrc/engine.c:347:33: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  347 | sf_error_t sfs_verify_integrity(sfs_disk_t *disk, bool *is_valid) {\n      |                                 ^~~~~~~~~~\nsrc/engine.c:361:29: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  361 | sf_error_t sfs_inject_fault(sfs_disk_t *disk, int fault_type) {\n      |                             ^~~~~~~~~~\nsrc/engine.c:38:15: error: \u2018compress_block\u2019 defined but not used [-Werror=unused-function]\n   38 | static size_t compress_block(const void *src, size_t src_len, void *dst) {\n      |               ^~~~~~~~~~~~~~\nsrc/engine.c:15:13: error: \u2018compute_sha256\u2019 defined but not used [-Werror=unused-function]\n   15 | static void compute_sha256(const void *data, size_t len, uint8_t digest[SFS_SHA256_SIZE]) {\n      |             ^~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\nIn file included from tests/test_engine.c:4:\ntests/../src/engine.h:46:9: error: expected \u2018;\u2019 before \u2018struct\u2019\n   46 | ttypedef struct {\n      |         ^~~~~~~\n      |         ;\ntests/../src/engine.h:55:44: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   55 | sf_error_t sfs_mount(const char *filepath, sfs_disk_t *disk);\n      |                                            ^~~~~~~~~~\ntests/../src/engine.h:56:24: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   56 | sf_error_t sfs_unmount(sfs_disk_t *disk);\n      |                        ^~~~~~~~~~\ntests/../src/engine.h:59:27: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   59 | sf_error_t sfs_write_file(sfs_disk_t *disk, const char *path, const void *data, size_t size);\n      |                           ^~~~~~~~~~\ntests/../src/engine.h:60:26: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   60 | sf_error_t sfs_read_file(sfs_disk_t *disk, const char *path, void *buf, size_t buf_size, size_t *out_size);\n      |                          ^~~~~~~~~~\ntests/../src/engine.h:61:28: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   61 | sf_error_t sfs_delete_file(sfs_disk_t *disk, const char *path);\n      |                            ^~~~~~~~~~\ntests/../src/engine.h:62:27: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   62 | sf_error_t sfs_list_files(sfs_disk_t *disk, char *names_buf, size_t buf_len);\n      |                           ^~~~~~~~~~\ntests/../src/engine.h:65:34: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   65 | sf_error_t sfs_deduplicate_stats(sfs_disk_t *disk, uint32_t *unique_blocks, uint32_t *dedup_savings);\n      |                                  ^~~~~~~~~~\ntests/../src/engine.h:66:33: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   66 | sf_error_t sfs_verify_integrity(sfs_disk_t *disk, bool *is_valid);\n      |                                 ^~~~~~~~~~\ntests/../src/engine.h:67:29: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   67 | sf_error_t sfs_inject_fault(sfs_disk_t *disk, int fault_type);\n      |                             ^~~~~~~~~~\ntests/test_engine.c: In function \u2018main\u2019:\ntests/test_engine.c:15:5: error: statement with no effect [-Werror=unused-value]\n   15 |     sfs_disk_t disk;\n      |     ^~~~~~~~~~\ntests/test_engine.c:15:15: error: expected \u2018;\u2019 before \u2018disk\u2019\n   15 |     sfs_disk_t disk;\n      |               ^~~~~\n      |               ;\ntests/test_engine.c:16:11: error: implicit declaration of function \u2018sfs_mount\u2019 [-Wimplicit-function-declaration]\n   16 |     err = sfs_mount(test_disk, &disk);\n      |           ^~~~~~~~~\ntests/test_engine.c:16:33: error: \u2018disk\u2019 undeclared (first use in this function)\n   16 |     err = sfs_mount(test_disk, &disk);\n      |                                 ^~~~\ntests/test_engine.c:16:33: note: each undeclared identifier is reported only once for each function it appears in\ntests/test_engine.c:24:11: error: implicit declaration of function \u2018sfs_write_file\u2019 [-Wimplicit-function-declaration]\n   24 |     err = sfs_write_file(&disk, test_path, test_data, strlen(test_data));\n      |           ^~~~~~~~~~~~~~\ntests/test_engine.c:30:11: error: implicit declaration of function \u2018sfs_read_file\u2019 [-Wimplicit-function-declaration]\n   30 |     err = sfs_read_file(&disk, test_path, read_buf, sizeof(read_buf), &out_size);\n      |           ^~~~~~~~~~~~~\ntests/test_engine.c:37:11: error: implicit declaration of function \u2018sfs_list_files\u2019 [-Wimplicit-function-declaration]\n   37 |     err = sfs_list_files(&disk, list_buf, sizeof(list_buf));\n      |           ^~~~~~~~~~~~~~\ntests/test_engine.c:43:11: error: implicit declaration of function \u2018sfs_deduplicate_stats\u2019 [-Wimplicit-function-declaration]\n   43 |     err = sfs_deduplicate_stats(&disk, &unique, &savings);\n      |           ^~~~~~~~~~~~~~~~~~~~~\ntests/test_engine.c:49:11: error: implicit declaration of function \u2018sfs_verify_integrity\u2019 [-Wimplicit-function-declaration]\n   49 |     err = sfs_verify_integrity(&disk, &is_valid);\n      |           ^~~~~~~~~~~~~~~~~~~~\ntests/test_engine.c:54:11: error: implicit declaration of function \u2018sfs_delete_file\u2019 [-Wimplicit-function-declaration]\n   54 |     err = sfs_delete_file(&disk, test_path);\n      |           ^~~~~~~~~~~~~~~\ntests/test_engine.c:62:11: error: implicit declaration of function \u2018sfs_unmount\u2019 [-Wimplicit-function-declaration]\n   62 |     err = sfs_unmount(&disk);\n      |           ^~~~~~~~~~~\ncc1: all warnings being treated as errors",
+        "ilepath, sfs_disk_t *disk) {\n      |                                            ^~~~~~~~~~\nsrc/engine.c:136:24: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  136 | sf_error_t sfs_unmount(sfs_disk_t *disk) {\n      |                        ^~~~~~~~~~\nsrc/engine.c:150:36: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  150 | static sf_error_t load_inode_table(sfs_disk_t *disk, sfs_inode_table_t *tbl) {\n      |                                    ^~~~~~~~~~\nsrc/engine.c:158:36: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  158 | static sf_error_t save_inode_table(sfs_disk_t *disk, const sfs_inode_table_t *tbl) {\n      |                                    ^~~~~~~~~~\nsrc/engine.c:165:27: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  165 | sf_error_t sfs_write_file(sfs_disk_t *disk, const char *path, const void *data, size_t size) {\n      |                           ^~~~~~~~~~\nsrc/engine.c:236:26: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  236 | sf_error_t sfs_read_file(sfs_disk_t *disk, const char *path, void *buf, size_t buf_size, size_t *out_size) {\n      |                          ^~~~~~~~~~\nsrc/engine.c:286:28: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  286 | sf_error_t sfs_delete_file(sfs_disk_t *disk, const char *path) {\n      |                            ^~~~~~~~~~\nsrc/engine.c:311:27: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  311 | sf_error_t sfs_list_files(sfs_disk_t *disk, char *names_buf, size_t buf_len) {\n      |                           ^~~~~~~~~~\nsrc/engine.c:329:34: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  329 | sf_error_t sfs_deduplicate_stats(sfs_disk_t *disk, uint32_t *unique_blocks, uint32_t *dedup_savings) {\n      |                                  ^~~~~~~~~~\nsrc/engine.c:347:33: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  347 | sf_error_t sfs_verify_integrity(sfs_disk_t *disk, bool *is_valid) {\n      |                                 ^~~~~~~~~~\nsrc/engine.c:361:29: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  361 | sf_error_t sfs_inject_fault(sfs_disk_t *disk, int fault_type) {\n      |                             ^~~~~~~~~~\nsrc/engine.c:38:15: error: \u2018compress_block\u2019 defined but not used [-Werror=unused-function]\n   38 | static size_t compress_block(const void *src, size_t src_len, void *dst) {\n      |               ^~~~~~~~~~~~~~\nsrc/engine.c:15:13: error: \u2018compute_sha256\u2019 defined but not used [-Werror=unused-function]\n   15 | static void compute_sha256(const void *data, size_t len, uint8_t digest[SFS_SHA256_SIZE]) {\n      |             ^~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\nIn file included from tests/test_integration.c:4:\ntests/../src/engine.h:46:9: error: expected \u2018;\u2019 before \u2018struct\u2019\n   46 | ttypedef struct {\n      |         ^~~~~~~\n      |         ;\ntests/../src/engine.h:55:44: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   55 | sf_error_t sfs_mount(const char *filepath, sfs_disk_t *disk);\n      |                                            ^~~~~~~~~~\ntests/../src/engine.h:56:24: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   56 | sf_error_t sfs_unmount(sfs_disk_t *disk);\n      |                        ^~~~~~~~~~\ntests/../src/engine.h:59:27: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   59 | sf_error_t sfs_write_file(sfs_disk_t *disk, const char *path, const void *data, size_t size);\n      |                           ^~~~~~~~~~\ntests/../src/engine.h:60:26: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   60 | sf_error_t sfs_read_file(sfs_disk_t *disk, const char *path, void *buf, size_t buf_size, size_t *out_size);\n      |                          ^~~~~~~~~~\ntests/../src/engine.h:61:28: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   61 | sf_error_t sfs_delete_file(sfs_disk_t *disk, const char *path);\n      |                            ^~~~~~~~~~\ntests/../src/engine.h:62:27: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   62 | sf_error_t sfs_list_files(sfs_disk_t *disk, char *names_buf, size_t buf_len);\n      |                           ^~~~~~~~~~\ntests/../src/engine.h:65:34: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   65 | sf_error_t sfs_deduplicate_stats(sfs_disk_t *disk, uint32_t *unique_blocks, uint32_t *dedup_savings);\n      |                                  ^~~~~~~~~~\ntests/../src/engine.h:66:33: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   66 | sf_error_t sfs_verify_integrity(sfs_disk_t *disk, bool *is_valid);\n      |                                 ^~~~~~~~~~\ntests/../src/engine.h:67:29: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   67 | sf_error_t sfs_inject_fault(sfs_disk_t *disk, int fault_type);\n      |                             ^~~~~~~~~~\ntests/test_integration.c: In function \u2018main\u2019:\ntests/test_integration.c:14:5: error: statement with no effect [-Werror=unused-value]\n   14 |     sfs_disk_t disk;\n      |     ^~~~~~~~~~\ntests/test_integration.c:14:15: error: expected \u2018;\u2019 before \u2018disk\u2019\n   14 |     sfs_disk_t disk;\n      |               ^~~~~\n      |               ;\ntests/test_integration.c:15:11: error: implicit declaration of function \u2018sfs_mount\u2019 [-Wimplicit-function-declaration]\n   15 |     err = sfs_mount(integ_disk, &disk);\n      |           ^~~~~~~~~\ntests/test_integration.c:15:34: error: \u2018disk\u2019 undeclared (first use in this function)\n   15 |     err = sfs_mount(integ_disk, &disk);\n      |                                  ^~~~\ntests/test_integration.c:15:34: note: each undeclared identifier is reported only once for each function it appears in\ntests/test_integration.c:19:11: error: implicit declaration of function \u2018sfs_write_file\u2019 [-Wimplicit-function-declaration]\n   19 |     err = sfs_write_file(&disk, \"/alpha.log\", \"Alpha log message\", 17);\n      |           ^~~~~~~~~~~~~~\ntests/test_integration.c:27:11: error: implicit declaration of function \u2018sfs_read_file\u2019 [-Wimplicit-function-declaration]\n   27 |     err = sfs_read_file(&disk, \"/alpha.log\", buf, sizeof(buf), &sz);\n      |           ^~~~~~~~~~~~~\ntests/test_integration.c:37:11: error: implicit declaration of function \u2018sfs_list_files\u2019 [-Wimplicit-function-declaration]\n   37 |     err = sfs_list_files(&disk, listing, sizeof(listing));\n      |           ^~~~~~~~~~~~~~\ntests/test_integration.c:47:11: error: implicit declaration of function \u2018sfs_unmount\u2019 [-Wimplicit-function-declaration]\n   47 |     err = sfs_unmount(&disk);\n      |           ^~~~~~~~~~~\ntests/test_integration.c:58:11: error: implicit declaration of function \u2018sfs_inject_fault\u2019 [-Wimplicit-function-declaration]\n   58 |     err = sfs_inject_fault(&disk, 1);\n      |           ^~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors",
+        "*disk) {\n      |                        ^~~~~~~~~~\nsrc/engine.c:150:36: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  150 | static sf_error_t load_inode_table(sfs_disk_t *disk, sfs_inode_table_t *tbl) {\n      |                                    ^~~~~~~~~~\nsrc/engine.c:158:36: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  158 | static sf_error_t save_inode_table(sfs_disk_t *disk, const sfs_inode_table_t *tbl) {\n      |                                    ^~~~~~~~~~\nsrc/engine.c:165:27: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  165 | sf_error_t sfs_write_file(sfs_disk_t *disk, const char *path, const void *data, size_t size) {\n      |                           ^~~~~~~~~~\nsrc/engine.c:236:26: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  236 | sf_error_t sfs_read_file(sfs_disk_t *disk, const char *path, void *buf, size_t buf_size, size_t *out_size) {\n      |                          ^~~~~~~~~~\nsrc/engine.c:286:28: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  286 | sf_error_t sfs_delete_file(sfs_disk_t *disk, const char *path) {\n      |                            ^~~~~~~~~~\nsrc/engine.c:311:27: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  311 | sf_error_t sfs_list_files(sfs_disk_t *disk, char *names_buf, size_t buf_len) {\n      |                           ^~~~~~~~~~\nsrc/engine.c:329:34: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  329 | sf_error_t sfs_deduplicate_stats(sfs_disk_t *disk, uint32_t *unique_blocks, uint32_t *dedup_savings) {\n      |                                  ^~~~~~~~~~\nsrc/engine.c:347:33: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  347 | sf_error_t sfs_verify_integrity(sfs_disk_t *disk, bool *is_valid) {\n      |                                 ^~~~~~~~~~\nsrc/engine.c:361:29: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n  361 | sf_error_t sfs_inject_fault(sfs_disk_t *disk, int fault_type) {\n      |                             ^~~~~~~~~~\nsrc/engine.c:38:15: error: \u2018compress_block\u2019 defined but not used [-Werror=unused-function]\n   38 | static size_t compress_block(const void *src, size_t src_len, void *dst) {\n      |               ^~~~~~~~~~~~~~\nsrc/engine.c:15:13: error: \u2018compute_sha256\u2019 defined but not used [-Werror=unused-function]\n   15 | static void compute_sha256(const void *data, size_t len, uint8_t digest[SFS_SHA256_SIZE]) {\n      |             ^~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\nIn file included from src/main.c:3:\nsrc/engine.h:46:9: error: expected \u2018;\u2019 before \u2018struct\u2019\n   46 | ttypedef struct {\n      |         ^~~~~~~\n      |         ;\nsrc/engine.h:55:44: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   55 | sf_error_t sfs_mount(const char *filepath, sfs_disk_t *disk);\n      |                                            ^~~~~~~~~~\nsrc/engine.h:56:24: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   56 | sf_error_t sfs_unmount(sfs_disk_t *disk);\n      |                        ^~~~~~~~~~\nsrc/engine.h:59:27: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   59 | sf_error_t sfs_write_file(sfs_disk_t *disk, const char *path, const void *data, size_t size);\n      |                           ^~~~~~~~~~\nsrc/engine.h:60:26: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   60 | sf_error_t sfs_read_file(sfs_disk_t *disk, const char *path, void *buf, size_t buf_size, size_t *out_size);\n      |                          ^~~~~~~~~~\nsrc/engine.h:61:28: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   61 | sf_error_t sfs_delete_file(sfs_disk_t *disk, const char *path);\n      |                            ^~~~~~~~~~\nsrc/engine.h:62:27: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   62 | sf_error_t sfs_list_files(sfs_disk_t *disk, char *names_buf, size_t buf_len);\n      |                           ^~~~~~~~~~\nsrc/engine.h:65:34: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   65 | sf_error_t sfs_deduplicate_stats(sfs_disk_t *disk, uint32_t *unique_blocks, uint32_t *dedup_savings);\n      |                                  ^~~~~~~~~~\nsrc/engine.h:66:33: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   66 | sf_error_t sfs_verify_integrity(sfs_disk_t *disk, bool *is_valid);\n      |                                 ^~~~~~~~~~\nsrc/engine.h:67:29: error: expected declaration specifiers or \u2018...\u2019 before \u2018sfs_disk_t\u2019\n   67 | sf_error_t sfs_inject_fault(sfs_disk_t *disk, int fault_type);\n      |                             ^~~~~~~~~~\nsrc/main.c: In function \u2018main\u2019:\nsrc/main.c:29:37: error: implicit declaration of function \u2018atoi\u2019 [-Wimplicit-function-declaration]\n   29 |         uint32_t blocks = (uint32_t)atoi(argv[3]);\n      |                                     ^~~~\nsrc/main.c:39:5: error: statement with no effect [-Werror=unused-value]\n   39 |     sfs_disk_t disk;\n      |     ^~~~~~~~~~\nsrc/main.c:39:15: error: expected \u2018;\u2019 before \u2018disk\u2019\n   39 |     sfs_disk_t disk;\n      |               ^~~~~\n      |               ;\nsrc/main.c:40:22: error: implicit declaration of function \u2018sfs_mount\u2019 [-Wimplicit-function-declaration]\n   40 |     sf_error_t err = sfs_mount(img, &disk);\n      |                      ^~~~~~~~~\nsrc/main.c:40:38: error: \u2018disk\u2019 undeclared (first use in this function)\n   40 |     sf_error_t err = sfs_mount(img, &disk);\n      |                                      ^~~~\nsrc/main.c:40:38: note: each undeclared identifier is reported only once for each function it appears in\nsrc/main.c:49:13: error: implicit declaration of function \u2018sfs_unmount\u2019 [-Wimplicit-function-declaration]\n   49 |             sfs_unmount(&disk);\n      |             ^~~~~~~~~~~\nsrc/main.c:52:15: error: implicit declaration of function \u2018sfs_write_file\u2019 [-Wimplicit-function-declaration]\n   52 |         err = sfs_write_file(&disk, argv[3], argv[4], strlen(argv[4]));\n      |               ^~~~~~~~~~~~~~\nsrc/main.c:67:15: error: implicit declaration of function \u2018sfs_read_file\u2019 [-Wimplicit-function-declaration]\n   67 |         err = sfs_read_file(&disk, argv[3], buf, sizeof(buf), &out_size);\n      |               ^~~~~~~~~~~~~\nsrc/main.c:77:15: error: implicit declaration of function \u2018sfs_list_files\u2019 [-Wimplicit-function-declaration]\n   77 |         err = sfs_list_files(&disk, names, sizeof(names));\n      |               ^~~~~~~~~~~~~~\nsrc/main.c:90:15: error: implicit declaration of function \u2018sfs_delete_file\u2019 [-Wimplicit-function-declaration]\n   90 |         err = sfs_delete_file(&disk, argv[3]);\n      |               ^~~~~~~~~~~~~~~\nsrc/main.c:99:9: error: implicit declaration of function \u2018sfs_deduplicate_stats\u2019 [-Wimplicit-function-declaration]\n   99 |         sfs_deduplicate_stats(&disk, &unique, &savings);\n      |         ^~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors"
+      ]
+    },
+    {
+      "action": "regenerated systems project with bounded validation feedback",
+      "attempt": 3,
+      "failure_classes": [
+        "BUILD_FAILURE",
+        "BUILD_FAILURE",
+        "BUILD_FAILURE"
+      ],
+      "summaries": [
+        "src/engine.c:12:15: error: \u2018compress_block\u2019 defined but not used [-Werror=unused-function]\n   12 | static size_t compress_block(const void *src, size_t src_len, void *dst) {\n      |               ^~~~~~~~~~~~~~\nsrc/engine.c:8:13: error: \u2018compute_sha256\u2019 defined but not used [-Werror=unused-function]\n    8 | static void compute_sha256(const void *data, size_t len, uint8_t digest[SFS_SHA256_SIZE]) {\n      |             ^~~~~~~~~~~~~~\ncc1: all warnings being treated as errors",
+        "src/engine.c:12:15: error: \u2018compress_block\u2019 defined but not used [-Werror=unused-function]\n   12 | static size_t compress_block(const void *src, size_t src_len, void *dst) {\n      |               ^~~~~~~~~~~~~~\nsrc/engine.c:8:13: error: \u2018compute_sha256\u2019 defined but not used [-Werror=unused-function]\n    8 | static void compute_sha256(const void *data, size_t len, uint8_t digest[SFS_SHA256_SIZE]) {\n      |             ^~~~~~~~~~~~~~\ncc1: all warnings being treated as errors",
+        "src/engine.c:12:15: error: \u2018compress_block\u2019 defined but not used [-Werror=unused-function]\n   12 | static size_t compress_block(const void *src, size_t src_len, void *dst) {\n      |               ^~~~~~~~~~~~~~\nsrc/engine.c:8:13: error: \u2018compute_sha256\u2019 defined but not used [-Werror=unused-function]\n    8 | static void compute_sha256(const void *data, size_t len, uint8_t digest[SFS_SHA256_SIZE]) {\n      |             ^~~~~~~~~~~~~~\ncc1: all warnings being treated as errors"
+      ]
+    }
+  ],
+  "selected_idea": {
+    "category": "systems-tool",
+    "keywords": [
+      "systems-engineering",
+      "file-system",
+      "storage-engine",
+      "c11",
+      "block-allocation",
+      "journaling",
+      "deduplication",
+      "b-plus-tree",
+      "crash-safety"
+    ],
+    "major_features": [
+      "Custom block allocator managing fixed-size storage partitions with bitmap free-space tracking",
+      "On-disk B+Tree inode index mapping file paths to block pointer arrays",
+      "Cryptographic block deduplication engine using SHA-256 content hashing to eliminate redundant blocks",
+      "Transparent block compression subsystem compressing individual disk pages before allocation",
+      "Write-ahead journaling log providing crash-safe atomicity for multi-block directory updates",
+      "Sparse file allocation engine handling unallocated holes without consuming physical disk sectors",
+      "Hierarchical directory lookup parser supporting nested path traversal and hard link resolution",
+      "Fault-injection test suite simulating power cuts, truncated files, and damaged block bitmaps"
+    ],
+    "name": "StellarFS",
+    "pain": "Developers experimenting with custom file system architectures must interface with complex OS-specific FUSE bindings or write unsafe disk-allocation logic from scratch.",
+    "problem": "Standard user-space file systems rely on heavy kernel modules or lack robust copy-on-write structural sharing, transparent block deduplication, and crash-safe transactional journaling.",
+    "slug": "stellar-fs",
+    "solution": "A zero-dependency, user-space virtual file system and storage container written in C11. It implements a custom block allocator, an on-disk B+Tree inode index, cryptographic block-level deduplication using SHA-256 digests, transparent LZ4-style block compression, a multi-version crash-safe journaling log, sparse file mapping, hierarchical directory trees, and an exhaustive fault-injection test runner.",
+    "target_user": "Systems Engineers & Storage Architects",
+    "technology": "C11",
+    "verification": "Deterministic integration suite injecting bit-flip corruptions, power failures mid-journal-write, and out-of-space allocations to verify recovery invariants."
+  },
+  "slug": "stellar-fs",
+  "standalone_status": "PENDING",
+  "target_user": "Systems Engineers & Storage Architects",
+  "technology": "C11",
+  "timestamp": "2026-11-26T11:34:32.832380+00:00",
+  "validation_profile": "hard-systems-v1",
+  "validation_results": [
+    {
+      "command": [
+        "factory",
+        "static-product-check"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": "systems-c architecture, depth, safety and documentation gates passed"
+    },
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "src",
+        "src/engine.c",
+        "tests/test_engine.c",
+        "-o",
+        "build/test_engine"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "command": [
+        "./build/test_engine"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": "ALL ENGINE UNIT TESTS PASSED SUCCESSFULLY."
+    },
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "src",
+        "src/engine.c",
+        "tests/test_integration.c",
+        "-o",
+        "build/test_integration"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "command": [
+        "./build/test_integration"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": "ALL INTEGRATION AND FAULT INJECTION TESTS PASSED SUCCESSFULLY."
+    },
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "src",
+        "src/engine.c",
+        "src/main.c",
+        "-o",
+        "build/app"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": ""
+    }
+  ]
+}
