@@ -1,0 +1,335 @@
+{
+  "candidate_ideas": [
+    {
+      "category": "database",
+      "keywords": [
+        "systems-engineering",
+        "database-internals",
+        "aries-recovery",
+        "latch-free",
+        "c11"
+      ],
+      "major_features": [
+        "ARIES-style recovery subsystem managing write-ahead logging, analysis, redo, and undo phases",
+        "Buffer pool manager implementing a clock-sweep page replacement algorithm with frame pinning",
+        "B+Tree on-disk index manager supporting concurrent node splitting, merging, and leaf node lookups",
+        "Lock manager featuring granular table, page, and tuple locks with wait-for graph deadlock detection",
+        "Custom SQL lexer, recursive-descent parser, and relational algebra AST generator",
+        "Cost-based query optimizer utilizing table statistics and index histograms for join ordering",
+        "Volcano-style physical execution engine supporting nested-loop joins, sequential scans, and projections",
+        "Crash-recovery verification harness injecting simulated power failures during active write transactions"
+      ],
+      "name": "CorundumDB",
+      "pain": "Developers lack an educational yet production-grade C11 database engine that implements raw disk page management and crash-safe transactional logging entirely from scratch without external dependencies.",
+      "problem": "Traditional embedded storage engines hide their concurrency control and page allocation mechanics behind opaque libraries, preventing fine-grained study of latch-free buffer pools and Aries-style recovery.",
+      "slug": "corundum-db",
+      "solution": "Build a robust C11 storage engine implementing write-ahead logging with fuzzy checkpoints, page-level latching, lock management with deadlock detection, and a binary slotted-page manager.",
+      "target_user": "Systems Engineers and Database Internals Students",
+      "technology": "C11",
+      "verification": "Deterministic integration test harness executing concurrent multi-threaded transactions while injecting simulated power failures and verifying crash recovery correctness against transaction logs."
+    },
+    {
+      "category": "compiler",
+      "keywords": [
+        "systems-engineering",
+        "virtual-machine",
+        "bytecode-interpreter",
+        "garbage-collection",
+        "c11"
+      ],
+      "major_features": [
+        "Custom lexer and recursive-descent parser producing an explicit Abstract Syntax Tree (AST)",
+        "Bytecode compiler translating AST nodes into a dense stream of numeric opcodes and constant pool entries",
+        "Stack-based execution engine with explicit operand stack, call stack, and frame pointer registers",
+        "Heap allocator supporting dynamic object allocation with header metadata and type tagging",
+        "Custom mark-and-sweep garbage collector running deterministic root-set tracing and memory reclamation",
+        "Symbol table and lexical scope resolver supporting nested block scopes and variable shadowing",
+        "Built-in native function binding interface for calling host routines from bytecode instructions",
+        "Disassembler subsystem converting compiled bytecode binary streams back into human-readable assembly mnemonics"
+      ],
+      "name": "AetherScript VM",
+      "pain": "Language engineers struggle to find compact, zero-dependency C11 VMs that demonstrate explicit bytecode compilation, instruction dispatch loops, and manual memory management.",
+      "problem": "Higher-level runtimes hide instruction decoding, stack-frame management, and garbage collection roots, making it difficult to analyze memory layout and execution cycles.",
+      "slug": "aetherscript-vm",
+      "solution": "Implement a complete compiler toolchain and execution runtime in C11 featuring an explicit token stream, Abstract Syntax Tree generation, bytecode emission, and a custom mark-and-sweep garbage collector.",
+      "target_user": "Language Implementers and Virtual Machine Architects",
+      "technology": "C11",
+      "verification": "Extensive regression test suite compiling and executing recursive arithmetic, closure allocations, and deliberate type violations to verify runtime safety and garbage collection accuracy."
+    },
+    {
+      "category": "systems-tool",
+      "keywords": [
+        "systems-engineering",
+        "message-queue",
+        "binary-protocol",
+        "nio-channels",
+        "java-21"
+      ],
+      "major_features": [
+        "Custom binary wire protocol supporting framed message frames and multiplexed connection streams",
+        "Segmented append-only on-disk log storage with configurable byte-size and time-based rotation",
+        "Consumer group coordination engine implementing dynamic partition assignment and heartbeat liveness tracking",
+        "Explicit message acknowledgment (ACK) and negative acknowledgment (NACK) offset tracking loops",
+        "Dead-Letter Queue (DLQ) diversion mechanism for messages exceeding maximum delivery retry thresholds",
+        "Configurable message retention policy enforcing background disk compaction and segment pruning",
+        "Non-blocking TCP network server utilizing Java 21 Selector and SocketChannel multiplexing",
+        "Deterministic integration harness injecting network packet drops, socket delays, and disk full simulations"
+      ],
+      "name": "VortexStream",
+      "pain": "Developers experimenting with streaming architectures are forced to deploy heavyweight distributed runtimes that obscure the low-level byte-framing, offset tracking, and partition assignment mechanics.",
+      "problem": "Enterprise message brokers require massive external cluster coordination, while raw socket protocols lack consumer group balancing, acknowledgment persistence, and durability guarantees.",
+      "slug": "vortex-stream",
+      "solution": "Develop a zero-dependency Java 21 broker that manages framed binary protocol streams, append-only segment files, consumer offsets, and dead-letter routing over non-blocking socket channels.",
+      "target_user": "Distributed Systems Engineers and Infrastructure Architects",
+      "technology": "Java 21",
+      "verification": "Automated network simulation harness injecting socket drops, delayed packet delivery, and disk-full conditions to verify offset durability and consumer rebalance convergence."
+    },
+    {
+      "category": "search-engine",
+      "keywords": [
+        "systems-engineering",
+        "information-retrieval",
+        "hybrid-search",
+        "bm25",
+        "python-3.12"
+      ],
+      "major_features": [
+        "Inverted index builder with positional postings lists for phrase matching",
+        "Custom English Porter Stemmer and tokenizer implementing word normalization",
+        "Sparse BM25 scoring engine calculating term frequency and inverse document frequency",
+        "Dense vector index using Locality Sensitive Hashing (LSH) for high-dimensional cosine similarity",
+        "Reciprocal Rank Fusion (RRF) rank merger with configurable hyper-parameters",
+        "On-disk binary serialization layout with CRC32 integrity verification",
+        "Boolean query parser supporting nested AND, OR, and NOT operators",
+        "Dynamic document update and deletion mechanics updating both sparse and dense indexes in-place"
+      ],
+      "name": "SynapseSearch",
+      "pain": "Engineers lack an educational, transparent search implementation that merges sparse token-frequency metrics with dense vector embeddings without heavy external C++ dependencies.",
+      "problem": "Standard vector databases lack integrated lexical search capabilities, while traditional search engines require complex external services and fail to provide clean hybrid retrieval pipelines.",
+      "slug": "synapse-search",
+      "solution": "Implement a pure Python 3.12 search engine combining positional inverted indexes, Porter stemming, BM25 scoring, LSH cosine similarity matching, and Reciprocal Rank Fusion.",
+      "target_user": "Search Infrastructure Engineers and Information Retrieval Researchers",
+      "technology": "Python 3.12",
+      "verification": "Comprehensive test suite verifying exact score calculation, boolean query precision, document mutation persistence, and binary serialization integrity via CRC32 validation."
+    },
+    {
+      "category": "agent-engine",
+      "keywords": [
+        "systems-engineering",
+        "reinforcement-learning",
+        "q-learning",
+        "deterministic-ml",
+        "python-3.12"
+      ],
+      "major_features": [
+        "Dependency-free matrix and tensor linear algebra execution engine built using standard Python float primitives",
+        "Deep Q-Network (DQN) architecture with experience replay buffer and target network synchronization logic",
+        "Tabular Q-learning backup solver with dynamic state-action space discretization and adjustable decay schedules",
+        "Strict local feedback loop evaluator requiring explicit validation signals before updating policy weights",
+        "Deterministic environment simulator interface supporting discrete state vectors and exact frame snapshotting",
+        "Monte Carlo policy evaluation engine executing safety-bounded simulation rollouts prior to state transition commits",
+        "On-disk binary serialization for network weight checkpoints, Q-tables, and experience replay buffer logs",
+        "Dynamic reward bounds guardrail throwing immediate runtime exceptions on NaN, infinite, or out-of-range feedback signals"
+      ],
+      "name": "NeuralGuard Agent",
+      "pain": "Developers need a fully transparent, dependency-free learning agent that executes reinforcement learning algorithms deterministically while enforcing strict local feedback boundaries.",
+      "problem": "Standard machine learning frameworks rely on massive external C++ bindings and floating-point non-determinism, making isolated execution, local feedback adaptation, and strict safety validation impossible on restricted embedded devices.",
+      "slug": "neural-guard-agent",
+      "solution": "Construct a pure Python 3.12 reinforcement learning engine with custom tensor arithmetic, tabular and network Q-learning, experience replay buffers, and strict mathematical bounds guardrails.",
+      "target_user": "Embedded ML Engineers and Autonomous Systems Researchers",
+      "technology": "Python 3.12",
+      "verification": "Exhaustive simulation test harness feeding controlled reward signals, injecting out-of-bounds metrics, and verifying policy convergence and exception safety."
+    }
+  ],
+  "commit": null,
+  "cycle_id": "cycle-20261128T105742Z",
+  "discovery_mode": "gemini",
+  "dry_run": false,
+  "end_to_end_status": "NO_RELEASE",
+  "files_created": [],
+  "final_score": 0,
+  "final_status": "NO_RELEASE",
+  "known_limitations": [
+    "Gemini discovery reasons from model knowledge; the factory does not claim live market research or verified market demand.",
+    "A passing systems release proves the generated source compiled or byte-compiled and its factory-required unit/integration suites passed; it does not by itself prove production-scale reliability, security certification, or benchmark superiority.",
+    "Generated systems projects intentionally use standard-library-only Java 21, C11, or Python 3.12 profiles so validation can be deterministic and does not depend on unverifiable third-party packages.",
+    "Hard projects are scoped implementations of real mechanisms, not claims of complete compatibility with Redis, full SQL standards, industrial compilers, or frontier machine-learning systems unless the tests and documentation explicitly demonstrate that scope."
+  ],
+  "quality_scores": {},
+  "reason": "all candidates duplicate existing or historical projects",
+  "rejected_candidate_ideas": [
+    {
+      "idea": {
+        "category": "database",
+        "keywords": [
+          "systems-engineering",
+          "database-internals",
+          "aries-recovery",
+          "latch-free",
+          "c11"
+        ],
+        "major_features": [
+          "ARIES-style recovery subsystem managing write-ahead logging, analysis, redo, and undo phases",
+          "Buffer pool manager implementing a clock-sweep page replacement algorithm with frame pinning",
+          "B+Tree on-disk index manager supporting concurrent node splitting, merging, and leaf node lookups",
+          "Lock manager featuring granular table, page, and tuple locks with wait-for graph deadlock detection",
+          "Custom SQL lexer, recursive-descent parser, and relational algebra AST generator",
+          "Cost-based query optimizer utilizing table statistics and index histograms for join ordering",
+          "Volcano-style physical execution engine supporting nested-loop joins, sequential scans, and projections",
+          "Crash-recovery verification harness injecting simulated power failures during active write transactions"
+        ],
+        "name": "CorundumDB",
+        "pain": "Developers lack an educational yet production-grade C11 database engine that implements raw disk page management and crash-safe transactional logging entirely from scratch without external dependencies.",
+        "problem": "Traditional embedded storage engines hide their concurrency control and page allocation mechanics behind opaque libraries, preventing fine-grained study of latch-free buffer pools and Aries-style recovery.",
+        "slug": "corundum-db",
+        "solution": "Build a robust C11 storage engine implementing write-ahead logging with fuzzy checkpoints, page-level latching, lock management with deadlock detection, and a binary slotted-page manager.",
+        "target_user": "Systems Engineers and Database Internals Students",
+        "technology": "C11",
+        "verification": "Deterministic integration test harness executing concurrent multi-threaded transactions while injecting simulated power failures and verifying crash recovery correctness against transaction logs."
+      },
+      "matched": "Hyperion DB",
+      "reason": "duplicate",
+      "similarity": 0.701
+    },
+    {
+      "idea": {
+        "category": "compiler",
+        "keywords": [
+          "systems-engineering",
+          "virtual-machine",
+          "bytecode-interpreter",
+          "garbage-collection",
+          "c11"
+        ],
+        "major_features": [
+          "Custom lexer and recursive-descent parser producing an explicit Abstract Syntax Tree (AST)",
+          "Bytecode compiler translating AST nodes into a dense stream of numeric opcodes and constant pool entries",
+          "Stack-based execution engine with explicit operand stack, call stack, and frame pointer registers",
+          "Heap allocator supporting dynamic object allocation with header metadata and type tagging",
+          "Custom mark-and-sweep garbage collector running deterministic root-set tracing and memory reclamation",
+          "Symbol table and lexical scope resolver supporting nested block scopes and variable shadowing",
+          "Built-in native function binding interface for calling host routines from bytecode instructions",
+          "Disassembler subsystem converting compiled bytecode binary streams back into human-readable assembly mnemonics"
+        ],
+        "name": "AetherScript VM",
+        "pain": "Language engineers struggle to find compact, zero-dependency C11 VMs that demonstrate explicit bytecode compilation, instruction dispatch loops, and manual memory management.",
+        "problem": "Higher-level runtimes hide instruction decoding, stack-frame management, and garbage collection roots, making it difficult to analyze memory layout and execution cycles.",
+        "slug": "aetherscript-vm",
+        "solution": "Implement a complete compiler toolchain and execution runtime in C11 featuring an explicit token stream, Abstract Syntax Tree generation, bytecode emission, and a custom mark-and-sweep garbage collector.",
+        "target_user": "Language Implementers and Virtual Machine Architects",
+        "technology": "C11",
+        "verification": "Extensive regression test suite compiling and executing recursive arithmetic, closure allocations, and deliberate type violations to verify runtime safety and garbage collection accuracy."
+      },
+      "matched": "ByteScript VM",
+      "reason": "duplicate",
+      "similarity": 0.757
+    },
+    {
+      "idea": {
+        "category": "systems-tool",
+        "keywords": [
+          "systems-engineering",
+          "message-queue",
+          "binary-protocol",
+          "nio-channels",
+          "java-21"
+        ],
+        "major_features": [
+          "Custom binary wire protocol supporting framed message frames and multiplexed connection streams",
+          "Segmented append-only on-disk log storage with configurable byte-size and time-based rotation",
+          "Consumer group coordination engine implementing dynamic partition assignment and heartbeat liveness tracking",
+          "Explicit message acknowledgment (ACK) and negative acknowledgment (NACK) offset tracking loops",
+          "Dead-Letter Queue (DLQ) diversion mechanism for messages exceeding maximum delivery retry thresholds",
+          "Configurable message retention policy enforcing background disk compaction and segment pruning",
+          "Non-blocking TCP network server utilizing Java 21 Selector and SocketChannel multiplexing",
+          "Deterministic integration harness injecting network packet drops, socket delays, and disk full simulations"
+        ],
+        "name": "VortexStream",
+        "pain": "Developers experimenting with streaming architectures are forced to deploy heavyweight distributed runtimes that obscure the low-level byte-framing, offset tracking, and partition assignment mechanics.",
+        "problem": "Enterprise message brokers require massive external cluster coordination, while raw socket protocols lack consumer group balancing, acknowledgment persistence, and durability guarantees.",
+        "slug": "vortex-stream",
+        "solution": "Develop a zero-dependency Java 21 broker that manages framed binary protocol streams, append-only segment files, consumer offsets, and dead-letter routing over non-blocking socket channels.",
+        "target_user": "Distributed Systems Engineers and Infrastructure Architects",
+        "technology": "Java 21",
+        "verification": "Automated network simulation harness injecting socket drops, delayed packet delivery, and disk-full conditions to verify offset durability and consumer rebalance convergence."
+      },
+      "matched": "OmniStream MQ",
+      "reason": "duplicate",
+      "similarity": 0.767
+    },
+    {
+      "idea": {
+        "category": "search-engine",
+        "keywords": [
+          "systems-engineering",
+          "information-retrieval",
+          "hybrid-search",
+          "bm25",
+          "python-3.12"
+        ],
+        "major_features": [
+          "Inverted index builder with positional postings lists for phrase matching",
+          "Custom English Porter Stemmer and tokenizer implementing word normalization",
+          "Sparse BM25 scoring engine calculating term frequency and inverse document frequency",
+          "Dense vector index using Locality Sensitive Hashing (LSH) for high-dimensional cosine similarity",
+          "Reciprocal Rank Fusion (RRF) rank merger with configurable hyper-parameters",
+          "On-disk binary serialization layout with CRC32 integrity verification",
+          "Boolean query parser supporting nested AND, OR, and NOT operators",
+          "Dynamic document update and deletion mechanics updating both sparse and dense indexes in-place"
+        ],
+        "name": "SynapseSearch",
+        "pain": "Engineers lack an educational, transparent search implementation that merges sparse token-frequency metrics with dense vector embeddings without heavy external C++ dependencies.",
+        "problem": "Standard vector databases lack integrated lexical search capabilities, while traditional search engines require complex external services and fail to provide clean hybrid retrieval pipelines.",
+        "slug": "synapse-search",
+        "solution": "Implement a pure Python 3.12 search engine combining positional inverted indexes, Porter stemming, BM25 scoring, LSH cosine similarity matching, and Reciprocal Rank Fusion.",
+        "target_user": "Search Infrastructure Engineers and Information Retrieval Researchers",
+        "technology": "Python 3.12",
+        "verification": "Comprehensive test suite verifying exact score calculation, boolean query precision, document mutation persistence, and binary serialization integrity via CRC32 validation."
+      },
+      "matched": "VeloSearch",
+      "reason": "duplicate",
+      "similarity": 0.783
+    },
+    {
+      "idea": {
+        "category": "agent-engine",
+        "keywords": [
+          "systems-engineering",
+          "reinforcement-learning",
+          "q-learning",
+          "deterministic-ml",
+          "python-3.12"
+        ],
+        "major_features": [
+          "Dependency-free matrix and tensor linear algebra execution engine built using standard Python float primitives",
+          "Deep Q-Network (DQN) architecture with experience replay buffer and target network synchronization logic",
+          "Tabular Q-learning backup solver with dynamic state-action space discretization and adjustable decay schedules",
+          "Strict local feedback loop evaluator requiring explicit validation signals before updating policy weights",
+          "Deterministic environment simulator interface supporting discrete state vectors and exact frame snapshotting",
+          "Monte Carlo policy evaluation engine executing safety-bounded simulation rollouts prior to state transition commits",
+          "On-disk binary serialization for network weight checkpoints, Q-tables, and experience replay buffer logs",
+          "Dynamic reward bounds guardrail throwing immediate runtime exceptions on NaN, infinite, or out-of-range feedback signals"
+        ],
+        "name": "NeuralGuard Agent",
+        "pain": "Developers need a fully transparent, dependency-free learning agent that executes reinforcement learning algorithms deterministically while enforcing strict local feedback boundaries.",
+        "problem": "Standard machine learning frameworks rely on massive external C++ bindings and floating-point non-determinism, making isolated execution, local feedback adaptation, and strict safety validation impossible on restricted embedded devices.",
+        "slug": "neural-guard-agent",
+        "solution": "Construct a pure Python 3.12 reinforcement learning engine with custom tensor arithmetic, tabular and network Q-learning, experience replay buffers, and strict mathematical bounds guardrails.",
+        "target_user": "Embedded ML Engineers and Autonomous Systems Researchers",
+        "technology": "Python 3.12",
+        "verification": "Exhaustive simulation test harness feeding controlled reward signals, injecting out-of-bounds metrics, and verifying policy convergence and exception safety."
+      },
+      "matched": "NeuroAdapt Engine",
+      "reason": "duplicate",
+      "similarity": 0.855
+    }
+  ],
+  "release_threshold": 95,
+  "remote_status": "NOT_ATTEMPTED",
+  "repair_attempts": [],
+  "selected_idea": null,
+  "standalone_status": "NOT_APPLICABLE",
+  "timestamp": "2026-11-28T10:57:42.990160+00:00",
+  "validation_profile": "reviewed-blueprint",
+  "validation_results": []
+}
