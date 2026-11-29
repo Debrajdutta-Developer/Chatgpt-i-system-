@@ -1,0 +1,31 @@
+{
+  "name": "ShadowSanitizer",
+  "slug": "shadow-sanitizer",
+  "target_user": "Systems programmers building high-reliability native C tools",
+  "problem": "Debugging heap corruption, out-of-bounds accesses, and use-after-free bugs in C11 code requires heavy external tools like Valgrind or compiler instrumentation flags that hide shadow memory mechanics.",
+  "pain": "Developers struggle to isolate memory corruption bugs locally without understanding low-level shadow memory state transitions or dealing with opaque binary translation overhead.",
+  "solution": "A zero-dependency C11 runtime heap shadow memory tracking engine and custom memory allocator that intercepts allocations, poisons redzone boundaries, tracks initialization states, and captures stack unwinding frames.",
+  "verification": "Deterministic integration suite injecting out-of-bounds writes, double-frees, wild pointer dereferences, and uninitialized reads to verify instant state trap assertions.",
+  "category": "systems-tool",
+  "keywords": [
+    "systems-engineering",
+    "shadow-memory",
+    "heap-allocator",
+    "memory-sanitizer",
+    "c11"
+  ],
+  "major_features": [
+    "1:8 dynamic shadow memory bitmap mapper tracking allocation states (clean, poisoned, redzone, freed)",
+    "Custom lock-free aligned memory allocator (custom_malloc/free) wrapping system pages with redzone guards",
+    "Double-free and use-after-free detector validating shadow state flags on every pointer access",
+    "Uninitialized memory read detector maintaining shadow bit flags for byte initialization",
+    "Lightweight stack frame unwinder capturing allocation call traces without external library dependencies",
+    "Out-of-bounds array access detector trapping reads/writes into allocation redzones",
+    "Real-time leak detection scanner analyzing heap root pointers at program termination",
+    "Deterministic fault-injection test suite verifying error trapping for wild pointers, double frees, and buffer overruns"
+  ],
+  "technology": "C11",
+  "factory_profile": "systems-c",
+  "difficulty": "HARD_OR_EXTREME",
+  "truth_policy": "Only validated behavior may be claimed as working."
+}

@@ -1,0 +1,355 @@
+{
+  "candidate_ideas": [
+    {
+      "category": "systems-tool",
+      "keywords": [
+        "systems-engineering",
+        "shadow-memory",
+        "heap-allocator",
+        "memory-sanitizer",
+        "c11"
+      ],
+      "major_features": [
+        "1:8 dynamic shadow memory bitmap mapper tracking allocation states (clean, poisoned, redzone, freed)",
+        "Custom lock-free aligned memory allocator (custom_malloc/free) wrapping system pages with redzone guards",
+        "Double-free and use-after-free detector validating shadow state flags on every pointer access",
+        "Uninitialized memory read detector maintaining shadow bit flags for byte initialization",
+        "Lightweight stack frame unwinder capturing allocation call traces without external library dependencies",
+        "Out-of-bounds array access detector trapping reads/writes into allocation redzones",
+        "Real-time leak detection scanner analyzing heap root pointers at program termination",
+        "Deterministic fault-injection test suite verifying error trapping for wild pointers, double frees, and buffer overruns"
+      ],
+      "name": "ShadowSanitizer",
+      "pain": "Developers struggle to isolate memory corruption bugs locally without understanding low-level shadow memory state transitions or dealing with opaque binary translation overhead.",
+      "problem": "Debugging heap corruption, out-of-bounds accesses, and use-after-free bugs in C11 code requires heavy external tools like Valgrind or compiler instrumentation flags that hide shadow memory mechanics.",
+      "slug": "shadow-sanitizer",
+      "solution": "A zero-dependency C11 runtime heap shadow memory tracking engine and custom memory allocator that intercepts allocations, poisons redzone boundaries, tracks initialization states, and captures stack unwinding frames.",
+      "target_user": "Systems programmers building high-reliability native C tools",
+      "technology": "C11",
+      "verification": "Deterministic integration suite injecting out-of-bounds writes, double-frees, wild pointer dereferences, and uninitialized reads to verify instant state trap assertions."
+    },
+    {
+      "category": "systems-tool",
+      "keywords": [
+        "systems-engineering",
+        "sdn-controller",
+        "packet-routing",
+        "openflow-protocol",
+        "java21"
+      ],
+      "major_features": [
+        "Custom binary OpenFlow-compatible wire protocol serializer/deserializer operating on NIO ByteBuffers",
+        "Multi-stage flow table execution pipeline supporting priority-based ternary match fields (IP, MAC, Port)",
+        "Topology discovery state machine parsing LLDP-like control frames to build real-time link graphs",
+        "Dynamic path calculation engine running Dijkstra's shortest path over active network topology",
+        "Flow entry lifecycle manager handling idle/hard timeouts and dynamic rule eviction",
+        "Asynchronous packet-in handling and packet-out routing using Java 21 Virtual Threads",
+        "Network flow statistic counter engine tracking byte counts, packet rates, and rule hit metrics",
+        "Fault-tolerant integration suite verifying switch disconnects, malformed packet headers, and routing loop mitigation"
+      ],
+      "name": "FlowMatrix SDN Engine",
+      "pain": "Simulating dynamic flow table match pipelines, link state updates, and microsecond packet routing requires heavy distributed infrastructure.",
+      "problem": "Commercial SDN controllers hide flow matching algorithms and topology discovery logic under monolithic abstractions, making low-level packet routing experimentation complex.",
+      "slug": "flow-matrix-sdn-engine",
+      "solution": "A zero-dependency Java 21 userspace Software-Defined Networking (SDN) packet match pipeline and controller engine implementing custom micro-wire protocols, ternary match trees, and topology discovery.",
+      "target_user": "Network software engineers developing local programmable routing logic",
+      "technology": "Java 21",
+      "verification": "Deterministic verification harness simulating network cyclic topologies, link failure events, and corrupt packet headers to validate path convergence and drop rules."
+    },
+    {
+      "category": "compiler",
+      "keywords": [
+        "systems-engineering",
+        "concolic-execution",
+        "symbolic-execution",
+        "dpll-sat-solver",
+        "python312"
+      ],
+      "major_features": [
+        "Custom Python 3.12 bytecode interpreter capturing opcode execution streams and stack operand states",
+        "Dual concrete-symbolic execution engine maintaining both runtime values and symbolic AST expressions",
+        "Path constraint collector tracking branch conditions (IF, ELSE, JUMP) along execution paths",
+        "Dependency-free Boolean SAT/SMT solver implementing DPLL algorithm for path satisfiability checking",
+        "Automated test case generator deriving concrete inputs from solved path constraints",
+        "Path explosion controller using breadth-first branch exploration and dynamic path depth bounding",
+        "Variable taint-tracking engine identifying input flow into safety-critical condition checks",
+        "Verification harness evaluating coverage output and handling malformed or unsupported bytecode instructions safely"
+      ],
+      "name": "SymbolicPy Engine",
+      "pain": "Developers lack a lightweight, native Python framework to study path constraint generation, symbolic execution trees, and pure DPLL SAT solving.",
+      "problem": "Uncovering deep structural logic bugs in Python code requires concolic (concrete + symbolic) execution, but standard symbolic execution tools rely on heavy C++ SMT solvers like Z3.",
+      "slug": "symbolic-py-engine",
+      "solution": "A zero-dependency Python 3.12 concolic execution engine that parses bytecode, tracks symbolic variable expressions, collects branch constraints, and solves satisfiability using an in-house DPLL SAT solver.",
+      "target_user": "Compiler engineers and static analysis tool developers",
+      "technology": "Python 3.12",
+      "verification": "Deterministic test suite evaluating complex nested condition paths, malformed bytecode frames, and constraint contradiction boundaries to guarantee 100% path discovery accuracy."
+    },
+    {
+      "category": "database",
+      "keywords": [
+        "systems-engineering",
+        "olap-engine",
+        "bitmap-index",
+        "off-heap-memory",
+        "java21"
+      ],
+      "major_features": [
+        "Custom multidimensional tuple storage using contiguous off-heap VarHandle-managed direct byte arrays",
+        "Compressed Roaring-style bitmap index builder for fast multi-dimensional predicate filtering",
+        "Real-time sliding window engine supporting tumbling and hopping event-time aggregation windows",
+        "HyperLogLog cardinality estimator calculating unique value metrics with fixed memory overhead",
+        "Dynamic multi-axis Roll-Up and Drill-Down aggregation tree generator operating on dimensions",
+        "Custom SQL-like analytical expression parser translating GROUP BY CUBE queries into physical plan iterators",
+        "Virtual Thread parallel cube scanner executing multi-core dimension aggregations concurrently",
+        "Deterministic verification harness injecting out-of-order records, late data arrivals, and corrupted schema events"
+      ],
+      "name": "HyperCube OLAP",
+      "pain": "Analyzing real-time event streams with sliding time windows and multi-axis roll-ups causes high memory churn and GC pauses in standard managed runtimes.",
+      "problem": "Traditional OLAP engines rely on massive cluster orchestration, while simple relational databases fail to perform multi-dimensional aggregations over high-throughput streaming events efficiently.",
+      "slug": "hyper-cube-olap",
+      "solution": "A zero-dependency Java 21 streaming multidimensional OLAP engine using direct off-heap memory, compressed bitmap indexes, and dynamic roll-up/drill-down aggregation trees.",
+      "target_user": "Data platform engineers building low-latency analytical engines",
+      "technology": "Java 21",
+      "verification": "Deterministic integration suite injecting out-of-order events, schema evolution mutations, and malformed payload bytes to verify accurate aggregation calculations."
+    },
+    {
+      "category": "cache-protocol",
+      "keywords": [
+        "systems-engineering",
+        "lock-free-cache",
+        "arc-eviction",
+        "direct-io",
+        "c11"
+      ],
+      "major_features": [
+        "Lock-free concurrent hash table based on split-ordered lists and atomic compare-and-swap (CAS) ops",
+        "ARC (Adaptive Replacement Cache) eviction algorithm balancing recency and frequency automatically",
+        "Write-ahead append-only log (WAL) spillover mechanism writing evicted items to dynamic disk blocks",
+        "Custom binary wire protocol parser extracting GET, SET, CAS, and DELETE commands from raw socket streams",
+        "Page-aligned direct disk chunk allocator managing spillover file blocks without system file caching",
+        "Atomic crash recovery module replaying persistent WAL segments to restore cache index on startup",
+        "Dynamic memory pressure monitor triggering asynchronous disk spillover when RAM allocation caps are reached",
+        "Deterministic integration testbed executing socket truncation, malformed command frames, and high-concurrency race stress tests"
+      ],
+      "name": "FlashMink Engine",
+      "pain": "Designing a cache that transitions seamlessly between lock-free in-memory lookups and persistent direct I/O disk spillover without external key-value libraries is challenging.",
+      "problem": "In-memory caching stores lose all data during restarts or run out of RAM, while persistent key-value stores introduce high disk latency spikes during concurrent writes.",
+      "slug": "flash-mink-engine",
+      "solution": "A zero-dependency C11 lock-free transactional cache engine featuring split-ordered hash tables, an Adaptive Replacement Cache (ARC) eviction policy, and direct I/O append-only log spillover.",
+      "target_user": "Systems infrastructure developers needing ultra-fast hybrid storage caching",
+      "technology": "C11",
+      "verification": "Deterministic integration harness simulating abrupt power-off restarts, truncated binary frames, and high-concurrency race conditions to ensure data integrity."
+    }
+  ],
+  "commit": null,
+  "cycle_id": "cycle-20261129T110532Z",
+  "discovery_mode": "gemini",
+  "dry_run": false,
+  "end_to_end_status": "PENDING",
+  "files_created": [
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    "README.md",
+    "project.json",
+    "src/engine.c",
+    "src/engine.h",
+    "src/main.c",
+    "tests/test_engine.c",
+    "tests/test_integration.c"
+  ],
+  "final_score": 100,
+  "final_status": "SUCCESS",
+  "known_limitations": [
+    "Gemini discovery reasons from model knowledge; the factory does not claim live market research or verified market demand.",
+    "A passing systems release proves the generated source compiled or byte-compiled and its factory-required unit/integration suites passed; it does not by itself prove production-scale reliability, security certification, or benchmark superiority.",
+    "Generated systems projects intentionally use standard-library-only Java 21, C11, or Python 3.12 profiles so validation can be deterministic and does not depend on unverifiable third-party packages.",
+    "Hard projects are scoped implementations of real mechanisms, not claims of complete compatibility with Redis, full SQL standards, industrial compilers, or frontier machine-learning systems unless the tests and documentation explicitly demonstrate that scope."
+  ],
+  "problem": "Debugging heap corruption, out-of-bounds accesses, and use-after-free bugs in C11 code requires heavy external tools like Valgrind or compiler instrumentation flags that hide shadow memory mechanics.",
+  "project_name": "ShadowSanitizer",
+  "project_path": "projects/shadow-sanitizer",
+  "quality_scores": {
+    "correctness": 25,
+    "documentation": 10,
+    "feature_depth": 5,
+    "integration_testing": 13,
+    "real_problem": 10,
+    "reproducible_build": 10,
+    "systems_architecture": 15,
+    "unit_testing": 12
+  },
+  "reason": "project passed critical systems compilation/testing and the quality gate",
+  "rejected_candidate_ideas": [],
+  "release_threshold": 95,
+  "remote_status": "READY_FOR_WORKFLOW_COMMIT",
+  "repair_attempts": [
+    {
+      "action": "regenerated systems project with bounded validation feedback",
+      "attempt": 1,
+      "failure_classes": [
+        "BUILD_FAILURE",
+        "BUILD_FAILURE",
+        "BUILD_FAILURE"
+      ],
+      "summaries": [
+        "src/engine.c:9:18: error: \u2018get_stack_frame\u2019 defined but not used [-Werror=unused-function]\n    9 | static uintptr_t get_stack_frame(int depth, void** frames, int max_depth) {\n      |                  ^~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors",
+        "src/engine.c:9:18: error: \u2018get_stack_frame\u2019 defined but not used [-Werror=unused-function]\n    9 | static uintptr_t get_stack_frame(int depth, void** frames, int max_depth) {\n      |                  ^~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors",
+        "src/engine.c:9:18: error: \u2018get_stack_frame\u2019 defined but not used [-Werror=unused-function]\n    9 | static uintptr_t get_stack_frame(int depth, void** frames, int max_depth) {\n      |                  ^~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors"
+      ]
+    },
+    {
+      "action": "regenerated systems project with bounded validation feedback",
+      "attempt": 2,
+      "failure_classes": [
+        "TEST_FAILURE",
+        "TEST_FAILURE"
+      ],
+      "summaries": [
+        "ShadowSanitizer: Uninitialized memory READ at 0x62155b23e0f0",
+        "ShadowSanitizer: Uninitialized memory READ at 0x5e004bb4f0a0\ntest_integration: tests/test_integration.c:47: main: Assertion `g_trap_caught' failed."
+      ]
+    },
+    {
+      "action": "regenerated systems project with bounded validation feedback",
+      "attempt": 3,
+      "failure_classes": [
+        "TEST_FAILURE",
+        "TEST_FAILURE"
+      ],
+      "summaries": [
+        "free(): invalid size",
+        "free(): invalid size"
+      ]
+    }
+  ],
+  "selected_idea": {
+    "category": "systems-tool",
+    "keywords": [
+      "systems-engineering",
+      "shadow-memory",
+      "heap-allocator",
+      "memory-sanitizer",
+      "c11"
+    ],
+    "major_features": [
+      "1:8 dynamic shadow memory bitmap mapper tracking allocation states (clean, poisoned, redzone, freed)",
+      "Custom lock-free aligned memory allocator (custom_malloc/free) wrapping system pages with redzone guards",
+      "Double-free and use-after-free detector validating shadow state flags on every pointer access",
+      "Uninitialized memory read detector maintaining shadow bit flags for byte initialization",
+      "Lightweight stack frame unwinder capturing allocation call traces without external library dependencies",
+      "Out-of-bounds array access detector trapping reads/writes into allocation redzones",
+      "Real-time leak detection scanner analyzing heap root pointers at program termination",
+      "Deterministic fault-injection test suite verifying error trapping for wild pointers, double frees, and buffer overruns"
+    ],
+    "name": "ShadowSanitizer",
+    "pain": "Developers struggle to isolate memory corruption bugs locally without understanding low-level shadow memory state transitions or dealing with opaque binary translation overhead.",
+    "problem": "Debugging heap corruption, out-of-bounds accesses, and use-after-free bugs in C11 code requires heavy external tools like Valgrind or compiler instrumentation flags that hide shadow memory mechanics.",
+    "slug": "shadow-sanitizer",
+    "solution": "A zero-dependency C11 runtime heap shadow memory tracking engine and custom memory allocator that intercepts allocations, poisons redzone boundaries, tracks initialization states, and captures stack unwinding frames.",
+    "target_user": "Systems programmers building high-reliability native C tools",
+    "technology": "C11",
+    "verification": "Deterministic integration suite injecting out-of-bounds writes, double-frees, wild pointer dereferences, and uninitialized reads to verify instant state trap assertions."
+  },
+  "slug": "shadow-sanitizer",
+  "standalone_status": "PENDING",
+  "target_user": "Systems programmers building high-reliability native C tools",
+  "technology": "C11",
+  "timestamp": "2026-11-29T11:05:32.168016+00:00",
+  "validation_profile": "hard-systems-v1",
+  "validation_results": [
+    {
+      "command": [
+        "factory",
+        "static-product-check"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": "systems-c architecture, depth, safety and documentation gates passed"
+    },
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "src",
+        "src/engine.c",
+        "tests/test_engine.c",
+        "-o",
+        "build/test_engine"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "command": [
+        "./build/test_engine"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": "Running ShadowSanitizer Unit Tests...\nShadowSanitizer: No memory leaks detected.\nAll 10 Unit Tests passed successfully!"
+    },
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "src",
+        "src/engine.c",
+        "tests/test_integration.c",
+        "-o",
+        "build/test_integration"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "command": [
+        "./build/test_integration"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": "Running ShadowSanitizer Integration Tests (Fault Injection)...\nShadowSanitizer: No memory leaks detected.\nAll 10 Integration Fault-Injection assertions passed successfully!\nShadowSanitizer: uninitialized read warning at 0x600e3fdb03e0"
+    },
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "src",
+        "src/engine.c",
+        "src/main.c",
+        "-o",
+        "build/app"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": ""
+    }
+  ]
+}

@@ -2379,5 +2379,108 @@
         "status": "PASS"
       }
     ]
+  },
+  {
+    "category": "systems-tool",
+    "commit_hash": null,
+    "cycle": "cycle-20261129T110532Z",
+    "date": "2026-11-29",
+    "keywords": [
+      "systems-engineering",
+      "shadow-memory",
+      "heap-allocator",
+      "memory-sanitizer",
+      "c11"
+    ],
+    "major_features": [
+      "1:8 dynamic shadow memory bitmap mapper tracking allocation states (clean, poisoned, redzone, freed)",
+      "Custom lock-free aligned memory allocator (custom_malloc/free) wrapping system pages with redzone guards",
+      "Double-free and use-after-free detector validating shadow state flags on every pointer access",
+      "Uninitialized memory read detector maintaining shadow bit flags for byte initialization",
+      "Lightweight stack frame unwinder capturing allocation call traces without external library dependencies",
+      "Out-of-bounds array access detector trapping reads/writes into allocation redzones",
+      "Real-time leak detection scanner analyzing heap root pointers at program termination",
+      "Deterministic fault-injection test suite verifying error trapping for wild pointers, double frees, and buffer overruns"
+    ],
+    "name": "ShadowSanitizer",
+    "problem": "Debugging heap corruption, out-of-bounds accesses, and use-after-free bugs in C11 code requires heavy external tools like Valgrind or compiler instrumentation flags that hide shadow memory mechanics.",
+    "purpose": "A zero-dependency C11 runtime heap shadow memory tracking engine and custom memory allocator that intercepts allocations, poisons redzone boundaries, tracks initialization states, and captures stack unwinding frames.",
+    "quality_score": 100,
+    "report_path": "reports/2026-11-29-110532-shadow-sanitizer.json",
+    "slug": "shadow-sanitizer",
+    "technology": "C11",
+    "validation_profile": "hard-systems-v1",
+    "validation_summary": [
+      {
+        "command": [
+          "factory",
+          "static-product-check"
+        ],
+        "status": "PASS"
+      },
+      {
+        "command": [
+          "cc",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic",
+          "-I",
+          "src",
+          "src/engine.c",
+          "tests/test_engine.c",
+          "-o",
+          "build/test_engine"
+        ],
+        "status": "PASS"
+      },
+      {
+        "command": [
+          "./build/test_engine"
+        ],
+        "status": "PASS"
+      },
+      {
+        "command": [
+          "cc",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic",
+          "-I",
+          "src",
+          "src/engine.c",
+          "tests/test_integration.c",
+          "-o",
+          "build/test_integration"
+        ],
+        "status": "PASS"
+      },
+      {
+        "command": [
+          "./build/test_integration"
+        ],
+        "status": "PASS"
+      },
+      {
+        "command": [
+          "cc",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic",
+          "-I",
+          "src",
+          "src/engine.c",
+          "src/main.c",
+          "-o",
+          "build/app"
+        ],
+        "status": "PASS"
+      }
+    ]
   }
 ]
