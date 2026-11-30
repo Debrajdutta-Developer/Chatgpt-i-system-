@@ -1,0 +1,345 @@
+{
+  "candidate_ideas": [
+    {
+      "category": "systems-tool",
+      "keywords": [
+        "systems-engineering",
+        "tcp-ip",
+        "networking",
+        "c11",
+        "userspace-stack"
+      ],
+      "major_features": [
+        "Raw Ethernet frame and ARP request/reply protocol handling",
+        "IPv4 packet framing, header checksum calculation, and fragment reassembly engine",
+        "TCP state machine managing CLOSED, SYN_SENT, ESTABLISHED, and FIN_WAIT transitions",
+        "Sliding-window flow control mechanism with dynamic window sizing",
+        "TCP congestion control implementing Slow Start, Congestion Avoidance, and Fast Retransmit",
+        "Jacobson/Karns algorithm for Smoothed Round-Trip Time (SRTT) and RTO calculation",
+        "Custom socket API abstraction supporting non-blocking connect, read, write, and close",
+        "Loopback fault-injection testing harness simulating packet drops, corruption, and out-of-order delivery"
+      ],
+      "name": "ByteFlow TCP Stack",
+      "pain": "Developing custom transport protocols or debugging subtle network edge-case behavior against OS kernel sockets is slow, non-deterministic, and hides frame-level mutations.",
+      "problem": "Standard OS network stacks hide internal TCP state transitions, windowing mechanics, and retransmission timing, making deterministic network debugging and custom protocol experiments impossible.",
+      "slug": "byteflow-tcp-stack",
+      "solution": "A zero-dependency userspace TCP/IP network protocol stack written in C11. It parses raw Ethernet frames, manages IPv4 routing, executes a full TCP sliding-window state machine with congestion control, and includes a loopback packet corruption simulator.",
+      "target_user": "Systems engineers and networking researchers studying low-level transport protocols",
+      "technology": "C11",
+      "verification": "Deterministic unit and integration test suite executing mock TAP packet injection, verifying handling of out-of-order TCP segments, corrupted IP headers, zero-window probes, and abrupt FIN/RST flags without memory leaks."
+    },
+    {
+      "category": "database",
+      "keywords": [
+        "systems-engineering",
+        "database",
+        "time-series",
+        "java21",
+        "gorilla-compression"
+      ],
+      "major_features": [
+        "Delta-of-Delta bit-packing timestamp compressor for microsecond-precision time series",
+        "Gorilla XOR bit-level floating-point metric value compression engine",
+        "Out-of-order write buffer with dynamic timestamp re-sorting and duplicate resolution",
+        "Two-tier storage architecture with active memory chunks and immutable on-disk metric blocks",
+        "Write-Ahead Log (WAL) with CRC32 checksum validation for crash-safe write persistence",
+        "Automated downsampling pipeline generating moving average, min, max, and percentile aggregates",
+        "Custom temporal query parser supporting rate, delta, and bucket aggregation functions",
+        "Retention policy coordinator pruning expired temporal block files using Virtual Thread workers"
+      ],
+      "name": "ChronoMetric TSDB",
+      "pain": "Generic database engines suffer from write amplification, slow range queries, and ballooning storage footprints when storing microsecond-precision time-series data.",
+      "problem": "Relational and general-purpose key-value stores struggle with high-throughput temporal metric ingestion and waste massive disk space without specialized time-series compression.",
+      "slug": "chronometric-tsdb",
+      "solution": "A zero-dependency time-series database engine in Java 21 optimized for metric ingestion. It implements Gorilla XOR float compression, Delta-of-Delta timestamp encoding, dynamic downsampling pipelines, and crash-safe WAL storage.",
+      "target_user": "Database engineers and telemetry systems developers",
+      "technology": "Java 21",
+      "verification": "Integration suite validating microsecond-level time-series ingestion, testing Gorilla bit compression accuracy across edge values (NaN, infinity, zero deltas), WAL recovery after simulated crash aborts, and query resolution on out-of-order data."
+    },
+    {
+      "category": "compiler",
+      "keywords": [
+        "systems-engineering",
+        "symbolic-execution",
+        "dpll-solver",
+        "python312",
+        "ast-analysis"
+      ],
+      "major_features": [
+        "Python AST transformer converting function definitions into symbolic execution trees",
+        "Symbolic state evaluator tracking path conditions and symbolic memory bindings",
+        "Custom DPLL-based Boolean and linear integer arithmetic constraint solver",
+        "Concolic execution engine combining concrete trace execution with symbolic path exploration",
+        "Automated test vector generator producing input arguments to achieve 100% path coverage",
+        "Safety checker detecting divide-by-zero, array index out-of-bounds, and integer overflow paths",
+        "Dynamic constraint prune engine using subsumption checking to prevent path explosion",
+        "Deterministic test harness validating solver accuracy on malformed and recursive AST inputs"
+      ],
+      "name": "Symbex Solver",
+      "pain": "Manual edge-case test case creation is incomplete, leaving unhandled branch conditions and unexpected runtime crashes in production systems.",
+      "problem": "Testing complex code logic with unit tests often misses obscure edge-case paths, while standard dynamic analysis tools cannot prove path reachability or discover deep constraint failures.",
+      "slug": "symbex-solver",
+      "solution": "A zero-dependency symbolic execution engine written in Python 3.12 standard library. It converts AST code paths into symbolic logic expressions, uses a custom DPLL/linear arithmetic solver to find inputs for unreachable branches, and flags constraint breaches.",
+      "target_user": "Compiler engineers and automated software verification researchers",
+      "technology": "Python 3.12",
+      "verification": "Deterministic test suite evaluating symbolic path generation against nested conditional loops, recursive AST nodes, division-by-zero bounds, and malformed code snippets to confirm exact test vector generation."
+    },
+    {
+      "category": "cache-protocol",
+      "keywords": [
+        "systems-engineering",
+        "cache",
+        "resp-protocol",
+        "java21",
+        "off-heap-memory"
+      ],
+      "major_features": [
+        "Custom W-TinyLFU eviction algorithm combining Frequency Sketching and LRU admission windows",
+        "Zero-dependency RESP (Redis Serialization Protocol v2/v3) binary and text parser/encoder",
+        "Direct off-heap byte buffer storage engine using Java 21 Memory Segment primitives",
+        "Lock-free concurrent hash table supporting atomic CAS updates and non-blocking resizing",
+        "High-resolution Hashed Timing Wheel for sub-millisecond TTL key expiration and cleanup",
+        "Snapshot persistence engine generating atomic binary RDB-style disk images without blocking writes",
+        "Transactional execution engine supporting MULTI, EXEC, and DISCARD pipelined command blocks",
+        "In-place off-heap memory defragmenter compacting sparse memory pages during runtime background sweeps"
+      ],
+      "name": "HelixCache Engine",
+      "pain": "Java garbage collection pauses stall high-throughput systems when storing millions of cached items, while simplified caches lack proper RESP wire protocol compatibility.",
+      "problem": "Off-the-shelf caches either incur high garbage collection pauses under heavy churn or lack transactional multi-key pipelining and low-overhead off-heap storage natively.",
+      "slug": "helixcache-engine",
+      "solution": "A zero-dependency, off-heap in-memory caching engine written in Java 21. It uses Java 21 Memory Segments for direct off-heap allocation, implements W-TinyLFU eviction, handles RESP protocol frames, and provides atomic pipelined operations.",
+      "target_user": "Backend infrastructure engineers requiring ultra-low latency local caching",
+      "technology": "Java 21",
+      "verification": "Integration test suite subjecting the cache to severe memory pressure, invalid RESP protocol frames, concurrent CAS update collisions, and snapshot corruption recovery validation."
+    },
+    {
+      "category": "agent-engine",
+      "keywords": [
+        "systems-engineering",
+        "reinforcement-learning",
+        "cmdp",
+        "lagrangian-optimization",
+        "python312"
+      ],
+      "major_features": [
+        "Constrained Markov Decision Process (CMDP) solver using dynamic Lagrangian multiplier updates",
+        "Tabular policy iteration with dual-variable optimization for explicit cost constraint enforcement",
+        "Strict safety boundary monitor halting policy updates if total cost budget thresholds are exceeded",
+        "Deterministic state space discretizer mapping continuous observation vectors to discrete state keys",
+        "Local explicit feedback evaluator consuming user-provided penalty matrices without external network access",
+        "Offline experience replay buffer supporting deterministic minibatch trajectory sampling",
+        "Dynamic reward and state bounds guardrail detecting NaN, infinity, or illegal transition values",
+        "On-disk binary serializing engine saving policy tables, Lagrange multipliers, and evaluation traces"
+      ],
+      "name": "LagrangeRL Engine",
+      "pain": "Unconstrained RL agents violate operational boundaries during adaptation, and external ML framework dependencies make embedded local deployment brittle and non-deterministic.",
+      "problem": "Standard reinforcement learning frameworks require massive C++ dependencies, lack deterministic execution, and fail to guarantee strict safety boundary constraints during policy training.",
+      "slug": "lagrangerl-engine",
+      "solution": "A zero-dependency local constrained reinforcement learning engine in Python 3.12 standard library. It implements tabular Constrained Markov Decision Processes (CMDP) with Lagrangian dual optimization, enforcing safety limits using pure explicit local feedback.",
+      "target_user": "Robotics and local process control systems engineers",
+      "technology": "Python 3.12",
+      "verification": "Deterministic verification test suite checking dual convergence under strict cost constraints, handling NaN/inf feedback signals safely, and verifying zero network activity during adaptation."
+    }
+  ],
+  "commit": null,
+  "cycle_id": "cycle-20261130T122716Z",
+  "discovery_mode": "gemini",
+  "dry_run": false,
+  "end_to_end_status": "PENDING",
+  "files_created": [
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    "README.md",
+    "project.json",
+    "src/engine.c",
+    "src/engine.h",
+    "src/main.c",
+    "tests/test_engine.c",
+    "tests/test_integration.c"
+  ],
+  "final_score": 100,
+  "final_status": "SUCCESS",
+  "known_limitations": [
+    "Gemini discovery reasons from model knowledge; the factory does not claim live market research or verified market demand.",
+    "A passing systems release proves the generated source compiled or byte-compiled and its factory-required unit/integration suites passed; it does not by itself prove production-scale reliability, security certification, or benchmark superiority.",
+    "Generated systems projects intentionally use standard-library-only Java 21, C11, or Python 3.12 profiles so validation can be deterministic and does not depend on unverifiable third-party packages.",
+    "Hard projects are scoped implementations of real mechanisms, not claims of complete compatibility with Redis, full SQL standards, industrial compilers, or frontier machine-learning systems unless the tests and documentation explicitly demonstrate that scope."
+  ],
+  "problem": "Standard OS network stacks hide internal TCP state transitions, windowing mechanics, and retransmission timing, making deterministic network debugging and custom protocol experiments impossible.",
+  "project_name": "ByteFlow TCP Stack",
+  "project_path": "projects/byteflow-tcp-stack",
+  "quality_scores": {
+    "correctness": 25,
+    "documentation": 10,
+    "feature_depth": 5,
+    "integration_testing": 13,
+    "real_problem": 10,
+    "reproducible_build": 10,
+    "systems_architecture": 15,
+    "unit_testing": 12
+  },
+  "reason": "project passed critical systems compilation/testing and the quality gate",
+  "rejected_candidate_ideas": [],
+  "release_threshold": 95,
+  "remote_status": "READY_FOR_WORKFLOW_COMMIT",
+  "repair_attempts": [
+    {
+      "action": "regenerated systems project with bounded validation feedback",
+      "attempt": 1,
+      "failure_classes": [
+        "BUILD_FAILURE",
+        "BUILD_FAILURE",
+        "BUILD_FAILURE"
+      ],
+      "summaries": [
+        "src/engine.c: In function \u2018byteflow_tcp_checksum\u2019:\nsrc/engine.c:80:32: error: implicit declaration of function \u2018htons\u2019 [-Wimplicit-function-declaration]\n   80 |     pseudo_header.tcp_length = htons((uint16_t)(sizeof(tcp_header_t) + payload_len));\n      |                                ^~~~~\nsrc/engine.c: In function \u2018byteflow_connect\u2019:\nsrc/engine.c:206:9: error: \u2018ipv4_header_t\u2019 has no member named \u2018flags_flag_offset\u2019; did you mean \u2018flags_frag_offset\u2019?\n  206 |     ip->flags_flag_offset = 0;\n      |         ^~~~~~~~~~~~~~~~~\n      |         flags_frag_offset\nsrc/engine.c:216:20: error: implicit declaration of function \u2018htonl\u2019 [-Wimplicit-function-declaration]\n  216 |     tcp->seq_num = htonl(sock->snd_una);\n      |                    ^~~~~\nsrc/engine.c: In function \u2018byteflow_inject_packet\u2019:\nsrc/engine.c:291:26: error: implicit declaration of function \u2018ntohs\u2019 [-Wimplicit-function-declaration]\n  291 |     uint16_t dest_port = ntohs(tcp->dest_port);\n      |                          ^~~~~\nsrc/engine.c:299:37: error: implicit declaration of function \u2018ntohl\u2019 [-Wimplicit-function-declaration]\n  299 |                     sock->rcv_nxt = ntohl(tcp->seq_num) + 1;\n      |                                     ^~~~~",
+        "src/engine.c: In function \u2018byteflow_tcp_checksum\u2019:\nsrc/engine.c:80:32: error: implicit declaration of function \u2018htons\u2019 [-Wimplicit-function-declaration]\n   80 |     pseudo_header.tcp_length = htons((uint16_t)(sizeof(tcp_header_t) + payload_len));\n      |                                ^~~~~\nsrc/engine.c: In function \u2018byteflow_connect\u2019:\nsrc/engine.c:206:9: error: \u2018ipv4_header_t\u2019 has no member named \u2018flags_flag_offset\u2019; did you mean \u2018flags_frag_offset\u2019?\n  206 |     ip->flags_flag_offset = 0;\n      |         ^~~~~~~~~~~~~~~~~\n      |         flags_frag_offset\nsrc/engine.c:216:20: error: implicit declaration of function \u2018htonl\u2019 [-Wimplicit-function-declaration]\n  216 |     tcp->seq_num = htonl(sock->snd_una);\n      |                    ^~~~~\nsrc/engine.c: In function \u2018byteflow_inject_packet\u2019:\nsrc/engine.c:291:26: error: implicit declaration of function \u2018ntohs\u2019 [-Wimplicit-function-declaration]\n  291 |     uint16_t dest_port = ntohs(tcp->dest_port);\n      |                          ^~~~~\nsrc/engine.c:299:37: error: implicit declaration of function \u2018ntohl\u2019 [-Wimplicit-function-declaration]\n  299 |                     sock->rcv_nxt = ntohl(tcp->seq_num) + 1;\n      |                                     ^~~~~\ntests/test_integration.c: In function \u2018main\u2019:\ntests/test_integration.c:35:23: error: implicit declaration of function \u2018htons\u2019 [-Wimplicit-function-declaration]\n   35 |     eth->ether_type = htons(0x0800);\n      |                       ^~~~~\ntests/test_integration.c:42:9: error: \u2018ipv4_header_t\u2019 has no member named \u2018flags_flag_offset\u2019; did you mean \u2018flags_frag_offset\u2019?\n   42 |     ip->flags_flag_offset = 0;\n      |         ^~~~~~~~~~~~~~~~~\n      |         flags_frag_offset\ntests/test_integration.c:53:20: error: implicit declaration of function \u2018htonl\u2019 [-Wimplicit-function-declaration]\n   53 |     tcp->seq_num = htonl(5000);\n      |                    ^~~~~",
+        "src/engine.c: In function \u2018byteflow_tcp_checksum\u2019:\nsrc/engine.c:80:32: error: implicit declaration of function \u2018htons\u2019 [-Wimplicit-function-declaration]\n   80 |     pseudo_header.tcp_length = htons((uint16_t)(sizeof(tcp_header_t) + payload_len));\n      |                                ^~~~~\nsrc/engine.c: In function \u2018byteflow_connect\u2019:\nsrc/engine.c:206:9: error: \u2018ipv4_header_t\u2019 has no member named \u2018flags_flag_offset\u2019; did you mean \u2018flags_frag_offset\u2019?\n  206 |     ip->flags_flag_offset = 0;\n      |         ^~~~~~~~~~~~~~~~~\n      |         flags_frag_offset\nsrc/engine.c:216:20: error: implicit declaration of function \u2018htonl\u2019 [-Wimplicit-function-declaration]\n  216 |     tcp->seq_num = htonl(sock->snd_una);\n      |                    ^~~~~\nsrc/engine.c: In function \u2018byteflow_inject_packet\u2019:\nsrc/engine.c:291:26: error: implicit declaration of function \u2018ntohs\u2019 [-Wimplicit-function-declaration]\n  291 |     uint16_t dest_port = ntohs(tcp->dest_port);\n      |                          ^~~~~\nsrc/engine.c:299:37: error: implicit declaration of function \u2018ntohl\u2019 [-Wimplicit-function-declaration]\n  299 |                     sock->rcv_nxt = ntohl(tcp->seq_num) + 1;\n      |                                     ^~~~~\nIn file included from src/main.c:3:\nsrc/main.c: In function \u2018main\u2019:\nsrc/main.c:38:22: error: \u2018BF_CLOSED\u2019 undeclared (first use in this function); did you mean \u2018TCP_CLOSED\u2019?\n   38 |     assert(status == BF_CLOSED); /* Since state is not ESTABLISHED yet until SYN-ACK */\n      |                      ^~~~~~~~~\nsrc/main.c:38:22: note: each undeclared identifier is reported only once for each function it appears in"
+      ]
+    },
+    {
+      "action": "regenerated systems project with bounded validation feedback",
+      "attempt": 2,
+      "failure_classes": [
+        "BUILD_FAILURE",
+        "BUILD_FAILURE",
+        "BUILD_FAILURE"
+      ],
+      "summaries": [
+        "In file included from src/engine.c:1:\nsrc/engine.h:4:2: error: invalid preprocessing directive #stdint\n    4 | #stdint\n      |  ^~~~~~\nIn file included from tests/test_engine.c:1:\ntests/../src/engine.h:4:2: error: invalid preprocessing directive #stdint\n    4 | #stdint\n      |  ^~~~~~",
+        "In file included from src/engine.c:1:\nsrc/engine.h:4:2: error: invalid preprocessing directive #stdint\n    4 | #stdint\n      |  ^~~~~~\nIn file included from tests/test_integration.c:1:\ntests/../src/engine.h:4:2: error: invalid preprocessing directive #stdint\n    4 | #stdint\n      |  ^~~~~~\ntests/test_integration.c: In function \u2018main\u2019:\ntests/test_integration.c:113:56: error: unknown type name \u2018uint8_s\u2019; did you mean \u2018uint8_t\u2019?\n  113 |     int bad_send = byteflow_send(&engine, sock, (const uint8_s *)payload, 5);\n      |                                                        ^~~~~~~\n      |                                                        uint8_t",
+        "In file included from src/engine.c:1:\nsrc/engine.h:4:2: error: invalid preprocessing directive #stdint\n    4 | #stdint\n      |  ^~~~~~\nIn file included from src/main.c:1:\nsrc/engine.h:4:2: error: invalid preprocessing directive #stdint\n    4 | #stdint\n      |  ^~~~~~"
+      ]
+    }
+  ],
+  "selected_idea": {
+    "category": "systems-tool",
+    "keywords": [
+      "systems-engineering",
+      "tcp-ip",
+      "networking",
+      "c11",
+      "userspace-stack"
+    ],
+    "major_features": [
+      "Raw Ethernet frame and ARP request/reply protocol handling",
+      "IPv4 packet framing, header checksum calculation, and fragment reassembly engine",
+      "TCP state machine managing CLOSED, SYN_SENT, ESTABLISHED, and FIN_WAIT transitions",
+      "Sliding-window flow control mechanism with dynamic window sizing",
+      "TCP congestion control implementing Slow Start, Congestion Avoidance, and Fast Retransmit",
+      "Jacobson/Karns algorithm for Smoothed Round-Trip Time (SRTT) and RTO calculation",
+      "Custom socket API abstraction supporting non-blocking connect, read, write, and close",
+      "Loopback fault-injection testing harness simulating packet drops, corruption, and out-of-order delivery"
+    ],
+    "name": "ByteFlow TCP Stack",
+    "pain": "Developing custom transport protocols or debugging subtle network edge-case behavior against OS kernel sockets is slow, non-deterministic, and hides frame-level mutations.",
+    "problem": "Standard OS network stacks hide internal TCP state transitions, windowing mechanics, and retransmission timing, making deterministic network debugging and custom protocol experiments impossible.",
+    "slug": "byteflow-tcp-stack",
+    "solution": "A zero-dependency userspace TCP/IP network protocol stack written in C11. It parses raw Ethernet frames, manages IPv4 routing, executes a full TCP sliding-window state machine with congestion control, and includes a loopback packet corruption simulator.",
+    "target_user": "Systems engineers and networking researchers studying low-level transport protocols",
+    "technology": "C11",
+    "verification": "Deterministic unit and integration test suite executing mock TAP packet injection, verifying handling of out-of-order TCP segments, corrupted IP headers, zero-window probes, and abrupt FIN/RST flags without memory leaks."
+  },
+  "slug": "byteflow-tcp-stack",
+  "standalone_status": "PENDING",
+  "target_user": "Systems engineers and networking researchers studying low-level transport protocols",
+  "technology": "C11",
+  "timestamp": "2026-11-30T12:27:16.736495+00:00",
+  "validation_profile": "hard-systems-v1",
+  "validation_results": [
+    {
+      "command": [
+        "factory",
+        "static-product-check"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": "systems-c architecture, depth, safety and documentation gates passed"
+    },
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "src",
+        "src/engine.c",
+        "tests/test_engine.c",
+        "-o",
+        "build/test_engine"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "command": [
+        "./build/test_engine"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": "Running ByteFlow Unit Tests...\nAll 10 ByteFlow Unit Tests passed successfully."
+    },
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "src",
+        "src/engine.c",
+        "tests/test_integration.c",
+        "-o",
+        "build/test_integration"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "command": [
+        "./build/test_integration"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": "Running ByteFlow Integration Tests...\nAll 10 ByteFlow Integration Tests passed successfully."
+    },
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "src",
+        "src/engine.c",
+        "src/main.c",
+        "-o",
+        "build/app"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": ""
+    }
+  ]
+}

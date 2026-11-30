@@ -1,0 +1,31 @@
+{
+  "name": "ByteFlow TCP Stack",
+  "slug": "byteflow-tcp-stack",
+  "target_user": "Systems engineers and networking researchers studying low-level transport protocols",
+  "problem": "Standard OS network stacks hide internal TCP state transitions, windowing mechanics, and retransmission timing, making deterministic network debugging and custom protocol experiments impossible.",
+  "pain": "Developing custom transport protocols or debugging subtle network edge-case behavior against OS kernel sockets is slow, non-deterministic, and hides frame-level mutations.",
+  "solution": "A zero-dependency userspace TCP/IP network protocol stack written in C11. It parses raw Ethernet frames, manages IPv4 routing, executes a full TCP sliding-window state machine with congestion control, and includes a loopback packet corruption simulator.",
+  "verification": "Deterministic unit and integration test suite executing mock TAP packet injection, verifying handling of out-of-order TCP segments, corrupted IP headers, zero-window probes, and abrupt FIN/RST flags without memory leaks.",
+  "category": "systems-tool",
+  "keywords": [
+    "systems-engineering",
+    "tcp-ip",
+    "networking",
+    "c11",
+    "userspace-stack"
+  ],
+  "major_features": [
+    "Raw Ethernet frame and ARP request/reply protocol handling",
+    "IPv4 packet framing, header checksum calculation, and fragment reassembly engine",
+    "TCP state machine managing CLOSED, SYN_SENT, ESTABLISHED, and FIN_WAIT transitions",
+    "Sliding-window flow control mechanism with dynamic window sizing",
+    "TCP congestion control implementing Slow Start, Congestion Avoidance, and Fast Retransmit",
+    "Jacobson/Karns algorithm for Smoothed Round-Trip Time (SRTT) and RTO calculation",
+    "Custom socket API abstraction supporting non-blocking connect, read, write, and close",
+    "Loopback fault-injection testing harness simulating packet drops, corruption, and out-of-order delivery"
+  ],
+  "technology": "C11",
+  "factory_profile": "systems-c",
+  "difficulty": "HARD_OR_EXTREME",
+  "truth_policy": "Only validated behavior may be claimed as working."
+}
