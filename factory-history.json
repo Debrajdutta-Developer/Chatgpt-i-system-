@@ -2585,5 +2585,108 @@
         "status": "PASS"
       }
     ]
+  },
+  {
+    "category": "compiler",
+    "commit_hash": null,
+    "cycle": "cycle-20261206T105938Z",
+    "date": "2026-12-06",
+    "keywords": [
+      "systems-engineering",
+      "jit-compiler",
+      "bytecode-verifier",
+      "c11",
+      "virtual-machine"
+    ],
+    "major_features": [
+      "Custom RISC assembler parsing 64-bit instruction words into binary bytecode streams",
+      "Static bytecode verifier validating register initialization, stack bounds, and directed acyclic control-flow jumps",
+      "Register-based VM interpreter with 16 general-purpose 64-bit registers and instruction pointer registers",
+      "Executable memory page manager allocating and protecting memory blocks using OS-native mmap flags",
+      "Hot-spot execution profiler tracking loop execution frequencies to trigger JIT compilation thresholds",
+      "Lightweight JIT compiler translating virtual RISC opcodes directly into host x86_64 machine code instructions",
+      "Interactive step debugger with register inspection, breakpoint injection, and live memory disassembly",
+      "Deterministic verification harness testing boundary edge cases, corrupted instruction words, and illegal stack accesses"
+    ],
+    "name": "JitCore VM",
+    "problem": "High-level runtimes hide the mechanics of native code generation, while existing JIT engines like V8 or LLVM are millions of lines of C++ code, making it impossible to learn or experiment with assembly emission and register verification locally.",
+    "purpose": "A zero-dependency C11 register-based virtual machine and static bytecode verifier featuring a custom RISC assembler, host memory-mapped executable page manager (mmap/VirtualAlloc), hot-spot execution profiler, and lightweight x86_64 JIT compiler.",
+    "quality_score": 100,
+    "report_path": "reports/2026-12-06-105938-jit-core-vm.json",
+    "slug": "jit-core-vm",
+    "technology": "C11",
+    "validation_profile": "hard-systems-v1",
+    "validation_summary": [
+      {
+        "command": [
+          "factory",
+          "static-product-check"
+        ],
+        "status": "PASS"
+      },
+      {
+        "command": [
+          "cc",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic",
+          "-I",
+          "src",
+          "src/engine.c",
+          "tests/test_engine.c",
+          "-o",
+          "build/test_engine"
+        ],
+        "status": "PASS"
+      },
+      {
+        "command": [
+          "./build/test_engine"
+        ],
+        "status": "PASS"
+      },
+      {
+        "command": [
+          "cc",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic",
+          "-I",
+          "src",
+          "src/engine.c",
+          "tests/test_integration.c",
+          "-o",
+          "build/test_integration"
+        ],
+        "status": "PASS"
+      },
+      {
+        "command": [
+          "./build/test_integration"
+        ],
+        "status": "PASS"
+      },
+      {
+        "command": [
+          "cc",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-pedantic",
+          "-I",
+          "src",
+          "src/engine.c",
+          "src/main.c",
+          "-o",
+          "build/app"
+        ],
+        "status": "PASS"
+      }
+    ]
   }
 ]

@@ -1,0 +1,381 @@
+{
+  "candidate_ideas": [
+    {
+      "category": "compiler",
+      "keywords": [
+        "systems-engineering",
+        "jit-compiler",
+        "bytecode-verifier",
+        "c11",
+        "virtual-machine"
+      ],
+      "major_features": [
+        "Custom RISC assembler parsing 64-bit instruction words into binary bytecode streams",
+        "Static bytecode verifier validating register initialization, stack bounds, and directed acyclic control-flow jumps",
+        "Register-based VM interpreter with 16 general-purpose 64-bit registers and instruction pointer registers",
+        "Executable memory page manager allocating and protecting memory blocks using OS-native mmap flags",
+        "Hot-spot execution profiler tracking loop execution frequencies to trigger JIT compilation thresholds",
+        "Lightweight JIT compiler translating virtual RISC opcodes directly into host x86_64 machine code instructions",
+        "Interactive step debugger with register inspection, breakpoint injection, and live memory disassembly",
+        "Deterministic verification harness testing boundary edge cases, corrupted instruction words, and illegal stack accesses"
+      ],
+      "name": "JitCore VM",
+      "pain": "Developers struggle to understand how machine instructions are built in memory, how executable memory pages are safely managed, and how bytecode verifiers prove type/control-flow safety prior to execution.",
+      "problem": "High-level runtimes hide the mechanics of native code generation, while existing JIT engines like V8 or LLVM are millions of lines of C++ code, making it impossible to learn or experiment with assembly emission and register verification locally.",
+      "slug": "jit-core-vm",
+      "solution": "A zero-dependency C11 register-based virtual machine and static bytecode verifier featuring a custom RISC assembler, host memory-mapped executable page manager (mmap/VirtualAlloc), hot-spot execution profiler, and lightweight x86_64 JIT compiler.",
+      "target_user": "Systems programmers and compiler developers looking to understand low-level instruction verification, dynamic bytecode compilation, and register allocation mechanics without massive dependencies.",
+      "technology": "C11",
+      "verification": "Deterministic unit and integration tests asserting exact register states post-execution, static AST jump-boundary validation, executable page protection checks, and graceful error trapping on malformed opcode byte sequences or division-by-zero traps."
+    },
+    {
+      "category": "database",
+      "keywords": [
+        "systems-engineering",
+        "raft-consensus",
+        "python-312",
+        "distributed-systems",
+        "state-machine"
+      ],
+      "major_features": [
+        "Pure Python asynchronous TCP wire-protocol parser and binary RPC message serializer using asyncio primitives",
+        "Full Raft consensus engine managing Leader, Follower, and Candidate state machine role transitions",
+        "Append-only binary commit log featuring CRC32 payload checksum validation and log entry truncation logic",
+        "Dynamic leader election loop with randomized election timers and term counter validation",
+        "Memory-efficient snapshotting engine serializing state machine checkpoints and pruning committed log entries",
+        "Deterministic network partition simulator injecting packet drops, socket delays, and split-brain scenarios over loopback",
+        "Multi-Version Concurrency Control (MVCC) key-value state engine supporting atomic compare-and-swap (CAS) queries",
+        "Comprehensive verification test harness verifying node catch-up streams, truncated log recovery, and term mismatch rejections"
+      ],
+      "name": "RaftState Py",
+      "pain": "Developers building fault-tolerant services lack standard-library-only references for state-machine replication, snapshot isolation, and distributed leader election that can run and be debugged locally.",
+      "problem": "Understanding distributed consensus protocols like Raft often relies on simplified pseudocode, whereas commercial implementations hide networking protocols, log compaction, and partition recovery behind opaque framework abstractions.",
+      "slug": "raft-state-py",
+      "solution": "A zero-dependency Python 3.12 distributed consensus state-machine database using pure asyncio sockets. It implements the full Raft consensus protocol, explicit binary RPC frame serialization, snapshotting, and snapshot isolation over loopback interfaces.",
+      "target_user": "Distributed systems engineers building resilient local infrastructure requiring strict consensus guarantees and transaction logging.",
+      "technology": "Python 3.12",
+      "verification": "Integration tests utilizing a local network partition simulator to test split-brain scenarios, corrupted term payloads, missing heartbeats, and binary log recovery after simulated process termination."
+    },
+    {
+      "category": "database",
+      "keywords": [
+        "systems-engineering",
+        "time-series-database",
+        "java-21",
+        "gorilla-compression",
+        "virtual-threads"
+      ],
+      "major_features": [
+        "Gorilla-style bit-packing encoder implementing XOR floating-point and Delta-of-Delta timestamp compression",
+        "High-throughput lock-free ring-buffer ingestion pipeline handling parallel metric streams concurrently",
+        "On-disk chunked time-series file layout with sparse timestamp block indexes and CRC32 checksum verification",
+        "Continuous aggregation engine generating real-time downsampled window rollups (MIN, MAX, AVG, P99)",
+        "Dynamic Z-score and sliding-window statistical anomaly detector processing live incoming metric data points",
+        "Time-range query processor executing vectorized scans directly over compressed byte buffers",
+        "Background Virtual Thread compaction daemon merging small temporal data chunks into unified segment files",
+        "Comprehensive verification testbed validating compression ratios, timestamp jitter, out-of-order metric insertion, and bit-level corruption recovery"
+      ],
+      "name": "ChronoPulse Engine",
+      "pain": "Ingesting raw metrics produces vast storage footprint bloat and slow aggregation queries without specialized bit-packing compression and custom time-bucketed indices.",
+      "problem": "Relational databases degrade significantly when ingesting millions of metrics per second, while off-the-shelf time-series databases require complex cluster management and introduce high memory overhead.",
+      "slug": "chrono-pulse-engine",
+      "solution": "A zero-dependency Java 21 high-throughput time-series storage engine featuring Gorilla-style floating-point compression (XOR / Delta-of-Delta), time-bucketed ring buffers, continuous downsampling rollups, and dynamic statistical anomaly detection powered by Java 21 Virtual Threads.",
+      "target_user": "Data engineers and embedded developers processing high-frequency metric streams needing low-latency time-series storage and real-time analytical downsampling.",
+      "technology": "Java 21",
+      "verification": "Suite of deterministic tests evaluating bit-exact decompression, timestamp jitter tolerance, out-of-order metric handling, and dynamic memory allocation limits under sustained ingest stress."
+    },
+    {
+      "category": "search-engine",
+      "keywords": [
+        "systems-engineering",
+        "vector-database",
+        "hnsw-graph",
+        "java-21",
+        "hybrid-search"
+      ],
+      "major_features": [
+        "Hierarchical Navigable Small World (HNSW) graph indexer implementing multi-layer vector routing",
+        "Product Quantization (PQ) compression engine encoding high-dimensional floating-point vectors into compact byte codes",
+        "Inverted index builder with positional postings lists supporting TF-IDF and BM25 score calculations",
+        "Cosine, Euclidean, and Dot-Product distance metric calculators optimized for byte vector operations",
+        "Reciprocal Rank Fusion (RRF) rank merger blending sparse keyword and dense semantic query results",
+        "On-disk binary persistence module serializing graph structures, centroids, and inverted lists with byte-alignment checks",
+        "Virtual Thread parallel search coordinator executing concurrent multi-hop graph traversals",
+        "Deterministic integration test suite validating top-K recall accuracy under zero-vector inputs, corrupted index files, and high-dimensional vector mutations"
+      ],
+      "name": "NeuralVector Core",
+      "pain": "Combining dense vector similarity with sparse lexical keyword matching requires running two separate database stacks, introducing network latency and complex data synchronization bugs.",
+      "problem": "Modern vector search engines often depend on heavy C++ libraries (e.g., FAISS) or cloud services, making zero-dependency native Java integration for dense-sparse hybrid search difficult.",
+      "slug": "neural-vector-core",
+      "solution": "A zero-dependency Java 21 vector database and hybrid search engine implementing Hierarchical Navigable Small World (HNSW) graph indexing, Product Quantization (PQ) vector compression, BM25 sparse keyword indexing, and Reciprocal Rank Fusion (RRF).",
+      "target_user": "Search engine developers and AI platform engineers building fast, local vector retrieval pipelines with hybrid keyword matching.",
+      "technology": "Java 21",
+      "verification": "Automated recall and precision benchmarks comparing approximate graph search outputs against exact brute-force search vectors, alongside test cases for index corruption, zero-vector handling, and concurrent update isolation."
+    },
+    {
+      "category": "agent-engine",
+      "keywords": [
+        "systems-engineering",
+        "reinforcement-learning",
+        "python-312",
+        "q-learning",
+        "agent-policy"
+      ],
+      "major_features": [
+        "Pure Python 2D/3D state-space grid simulator with deterministic obstacle dynamics and exact step transitions",
+        "Dynamic programming Value Iteration and Policy Iteration solvers computing optimal state-action values",
+        "Tabular SARSA and Q-learning algorithms with dynamic epsilon-greedy exploration schedules",
+        "Strict local feedback evaluator validating environment reward signals against predefined numerical bounds",
+        "Safety-bounded Monte Carlo simulation rollout generator evaluating risk before committing action updates",
+        "Compressed JSON state and policy serializer preserving Q-tables and state transition probability matrices",
+        "Dynamic constraint checker terminating agent loops on NaN rewards, cycle trapping, or illegal action generation",
+        "Exhaustive deterministic test suite verifying convergence rates, boundary collision handling, and corrupted reward signal rejections"
+      ],
+      "name": "GridAgent Policy Engine",
+      "pain": "Developers need a pure-language reference model for tabular policy iteration, state space discretization, and strict local feedback guardrails that guarantee no uncalibrated state transitions occur.",
+      "problem": "Standard machine learning frameworks rely on massive C++ native dependencies and non-deterministic GPU float math, preventing predictable, verifiable local agent training on resource-constrained devices.",
+      "slug": "grid-agent-policy-engine",
+      "solution": "A zero-dependency Python 3.12 reinforcement learning engine and 2D/3D grid-world simulator implementing SARSA, Value Iteration, dynamic reward boundary validation, Monte Carlo policy rollouts, and deterministic local feedback guardrails using Python standard library.",
+      "target_user": "AI safety researchers and systems developers creating deterministic local reinforcement learning environments without heavy neural network runtimes.",
+      "technology": "Python 3.12",
+      "verification": "Deterministic unit tests asserting exact Q-value convergence on grid environments, immediate exception handling on out-of-bounds reward signals, and byte-exact reproducibility across random seeds."
+    }
+  ],
+  "commit": null,
+  "cycle_id": "cycle-20261206T105938Z",
+  "discovery_mode": "gemini",
+  "dry_run": false,
+  "end_to_end_status": "PENDING",
+  "files_created": [
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    "README.md",
+    "project.json",
+    "src/engine.c",
+    "src/engine.h",
+    "src/main.c",
+    "tests/test_engine.c",
+    "tests/test_integration.c"
+  ],
+  "final_score": 100,
+  "final_status": "SUCCESS",
+  "known_limitations": [
+    "Gemini discovery reasons from model knowledge; the factory does not claim live market research or verified market demand.",
+    "A passing systems release proves the generated source compiled or byte-compiled and its factory-required unit/integration suites passed; it does not by itself prove production-scale reliability, security certification, or benchmark superiority.",
+    "Generated systems projects intentionally use standard-library-only Java 21, C11, or Python 3.12 profiles so validation can be deterministic and does not depend on unverifiable third-party packages.",
+    "Hard projects are scoped implementations of real mechanisms, not claims of complete compatibility with Redis, full SQL standards, industrial compilers, or frontier machine-learning systems unless the tests and documentation explicitly demonstrate that scope."
+  ],
+  "problem": "High-level runtimes hide the mechanics of native code generation, while existing JIT engines like V8 or LLVM are millions of lines of C++ code, making it impossible to learn or experiment with assembly emission and register verification locally.",
+  "project_name": "JitCore VM",
+  "project_path": "projects/jit-core-vm",
+  "quality_scores": {
+    "correctness": 25,
+    "documentation": 10,
+    "feature_depth": 5,
+    "integration_testing": 13,
+    "real_problem": 10,
+    "reproducible_build": 10,
+    "systems_architecture": 15,
+    "unit_testing": 12
+  },
+  "reason": "project passed critical systems compilation/testing and the quality gate",
+  "rejected_candidate_ideas": [],
+  "release_threshold": 95,
+  "remote_status": "READY_FOR_WORKFLOW_COMMIT",
+  "repair_attempts": [
+    {
+      "action": "regenerated systems project with bounded validation feedback",
+      "attempt": 1,
+      "failure_classes": [
+        "BUILD_FAILURE",
+        "BUILD_FAILURE",
+        "BUILD_FAILURE"
+      ],
+      "summaries": [
+        "            ^~\ntests/test_engine.c:37:11: error: implicit declaration of function \u2018jc_vm_run\u2019 [-Wimplicit-function-declaration]\n   37 |     err = jc_vm_run(engine);\n      |           ^~~~~~~~~\ntests/test_engine.c:39:18: error: request for member \u2018vm\u2019 in something not a structure or union\n   39 |     assert(engine->vm.regs[3] == 30);\n      |                  ^~\ntests/test_engine.c:47:5: error: unknown type name \u2018JCCodeBlock\u2019\n   47 |     JCCodeBlock dz_code;\n      |     ^~~~~~~~~~~\ntests/test_engine.c:48:5: error: implicit declaration of function \u2018memset\u2019 [-Wimplicit-function-declaration]\n   48 |     memset(&dz_code, 0, sizeof(dz_code));\n      |     ^~~~~~\ntests/test_engine.c:1:1: note: include \u2018<string.h>\u2019 or provide a declaration of \u2018memset\u2019\n  +++ |+#include <string.h>\n    1 | #stdio.h\ntests/test_engine.c:48:5: error: incompatible implicit declaration of built-in function \u2018memset\u2019 [-Werror=builtin-declaration-mismatch]\n   48 |     memset(&dz_code, 0, sizeof(dz_code));\n      |     ^~~~~~\ntests/test_engine.c:48:5: note: include \u2018<string.h>\u2019 or provide a declaration of \u2018memset\u2019\ntests/test_engine.c:49:12: error: request for member \u2018capacity\u2019 in something not a structure or union\n   49 |     dz_code.capacity = 16;\n      |            ^\ntests/test_engine.c:50:12: error: request for member \u2018instructions\u2019 in something not a structure or union\n   50 |     dz_code.instructions = (JCInstruction*)malloc(sizeof(JCInstruction) * dz_code.capacity);\n      |            ^\ntests/test_engine.c:50:29: error: \u2018JCInstruction\u2019 undeclared (first use in this function)\n   50 |     dz_code.instructions = (JCInstruction*)malloc(sizeof(JCInstruction) * dz_code.capacity);\n      |                             ^~~~~~~~~~~~~\ntests/test_engine.c:50:43: error: expected expression before \u2018)\u2019 token\n   50 |     dz_code.instructions = (JCInstruction*)malloc(sizeof(JCInstruction) * dz_code.capacity);\n      |                                           ^\ntests/test_engine.c:53:5: error: unknown type name \u2018JCVMState\u2019\n   53 |     JCVMState dz_vm;\n      |     ^~~~~~~~~\ntests/test_engine.c:55:5: error: unknown type name \u2018bool\u2019\n   55 |     bool jt;\n      |     ^~~~\ntests/test_engine.c:55:5: note: \u2018bool\u2019 is defined in header \u2018<stdbool.h>\u2019; this is probably fixable by adding \u2018#include <stdbool.h>\u2019\ntests/test_engine.c:56:11: error: implicit declaration of function \u2018jc_vm_step\u2019 [-Wimplicit-function-declaration]\n   56 |     err = jc_vm_step(&dz_vm, &dz_code, &jt);\n      |           ^~~~~~~~~~\ntests/test_engine.c:61:19: error: \u2018JC_ERR_DIV_BY_ZERO\u2019 undeclared (first use in this function)\n   61 |     assert(err == JC_ERR_DIV_BY_ZERO);\n      |                   ^~~~~~~~~~~~~~~~~~\ntests/test_engine.c:62:5: error: implicit declaration of function \u2018free\u2019 [-Wimplicit-function-declaration]\n   62 |     free(dz_code.instructions);\n      |     ^~~~\ntests/test_engine.c:1:1: note: include \u2018<stdlib.h>\u2019 or provide a declaration of \u2018free\u2019\n  +++ |+#include <stdlib.h>\n    1 | #stdio.h\ntests/test_engine.c:62:5: error: incompatible implicit declaration of built-in function \u2018free\u2019 [-Werror=builtin-declaration-mismatch]\n   62 |     free(dz_code.instructions);\n      |     ^~~~\ntests/test_engine.c:62:5: note: include \u2018<stdlib.h>\u2019 or provide a declaration of \u2018free\u2019\ntests/test_engine.c:62:17: error: request for member \u2018instructions\u2019 in something not a structure or union\n   62 |     free(dz_code.instructions);\n      |                 ^\ntests/test_engine.c:68:5: error: unknown type name \u2018JCCodeBlock\u2019\n   68 |     JCCodeBlock uninit_code;\n      |     ^~~~~~~~~~~\ntests/test_engine.c:70:16: error: request for member \u2018capacity\u2019 in something not a structure or union\n   70 |     uninit_code.capacity = 16;\n      |                ^\ntests/test_engine.c:71:16: error: request for member \u2018instructions\u2019 in something not a structure or union\n   71 |     uninit_code.instructions = (JCInstruction*)malloc(sizeof(JCInstruction) * uninit_code.capacity);\n      |                ^\ntests/test_engine.c:71:47: error: expected expression before \u2018)\u2019 token\n   71 |     uninit_code.instructions = (JCInstruction*)malloc(sizeof(JCInstruction) * uninit_code.capacity);\n      |                                               ^\ntests/test_engine.c:75:19: error: \u2018JC_ERR_UNINITIALIZED_REG\u2019 undeclared (first use in this function)\n   75 |     assert(err == JC_ERR_UNINITIALIZED_REG);\n      |                   ^~~~~~~~~~~~~~~~~~~~~~~~\ntests/test_engine.c:76:21: error: request for member \u2018instructions\u2019 in something not a structure or union\n   76 |     free(uninit_code.instructions);\n      |                     ^\ntests/test_engine.c:79:5: error: unknown type name \u2018JCExecMemory\u2019\n   79 |     JCExecMemory exec_mem;\n      |     ^~~~~~~~~~~~\ntests/test_engine.c:81:11: error: implicit declaration of function \u2018jc_exec_mem_alloc\u2019 [-Wimplicit-function-declaration]\n   81 |     err = jc_exec_mem_alloc(&exec_mem, 4096);\n      |           ^~~~~~~~~~~~~~~~~\ntests/test_engine.c:83:20: error: request for member \u2018ptr\u2019 in something not a structure or union\n   83 |     assert(exec_mem.ptr != NULL);\n      |                    ^\ntests/test_engine.c:84:20: error: request for member \u2018size\u2019 in something not a structure or union\n   84 |     assert(exec_mem.size >= 4096);\n      |                    ^\ntests/test_engine.c:87:11: error: implicit declaration of function \u2018jc_exec_mem_protect\u2019 [-Wimplicit-function-declaration]\n   87 |     err = jc_exec_mem_protect(&exec_mem, true);\n      |           ^~~~~~~~~~~~~~~~~~~\ntests/test_engine.c:89:20: error: request for member \u2018executable\u2019 in something not a structure or union\n   89 |     assert(exec_mem.executable == true);\n      |                    ^\ntests/test_engine.c:92:20: error: request for member \u2018executable\u2019 in something not a structure or union\n   92 |     assert(exec_mem.executable == false);\n      |                    ^\ntests/test_engine.c:93:5: error: implicit declaration of function \u2018jc_exec_mem_free\u2019 [-Wimplicit-function-declaration]\n   93 |     jc_exec_mem_free(&exec_mem);\n      |     ^~~~~~~~~~~~~~~~\ntests/test_engine.c:96:12: error: implicit declaration of function \u2018strcmp\u2019 [-Wimplicit-function-declaration]\n   96 |     assert(strcmp(jc_strerror(JC_SUCCESS), \"Success\") == 0);\n      |            ^~~~~~\ntests/test_engine.c:96:12: note: include \u2018<string.h>\u2019 or provide a declaration of \u2018strcmp\u2019\ntests/test_engine.c:96:19: error: implicit declaration of function \u2018jc_strerror\u2019 [-Wimplicit-function-declaration]\n   96 |     assert(strcmp(jc_strerror(JC_SUCCESS), \"Success\") == 0);\n      |                   ^~~~~~~~~~~\ntests/test_engine.c:97:31: error: \u2018JC_ERR_INVALID_OPCODE\u2019 undeclared (first use in this function)\n   97 |     assert(strcmp(jc_strerror(JC_ERR_INVALID_OPCODE), \"Invalid Opcode\") == 0);\n      |                               ^~~~~~~~~~~~~~~~~~~~~\ntests/test_engine.c:100:5: error: implicit declaration of function \u2018jc_engine_free\u2019 [-Wimplicit-function-declaration]\n  100 |     jc_engine_free(engine);\n      |     ^~~~~~~~~~~~~~\ncc1: all warnings being treated as errors",
+        "   JCCodeBlock bad_code;\n      |     ^~~~~~~~~~~\ntests/test_integration.c:62:5: error: implicit declaration of function \u2018memset\u2019 [-Wimplicit-function-declaration]\n   62 |     memset(&bad_code, 0, sizeof(bad_code));\n      |     ^~~~~~\ntests/test_integration.c:1:1: note: include \u2018<string.h>\u2019 or provide a declaration of \u2018memset\u2019\n  +++ |+#include <string.h>\n    1 | #stdio.h\ntests/test_integration.c:62:5: error: incompatible implicit declaration of built-in function \u2018memset\u2019 [-Werror=builtin-declaration-mismatch]\n   62 |     memset(&bad_code, 0, sizeof(bad_code));\n      |     ^~~~~~\ntests/test_integration.c:62:5: note: include \u2018<string.h>\u2019 or provide a declaration of \u2018memset\u2019\ntests/test_integration.c:63:13: error: request for member \u2018capacity\u2019 in something not a structure or union\n   63 |     bad_code.capacity = 16;\n      |             ^\ntests/test_integration.c:64:13: error: request for member \u2018instructions\u2019 in something not a structure or union\n   64 |     bad_code.instructions = (JCInstruction*)malloc(sizeof(JCInstruction) * bad_code.capacity);\n      |             ^\ntests/test_integration.c:64:30: error: \u2018JCInstruction\u2019 undeclared (first use in this function)\n   64 |     bad_code.instructions = (JCInstruction*)malloc(sizeof(JCInstruction) * bad_code.capacity);\n      |                              ^~~~~~~~~~~~~\ntests/test_integration.c:64:44: error: expected expression before \u2018)\u2019 token\n   64 |     bad_code.instructions = (JCInstruction*)malloc(sizeof(JCInstruction) * bad_code.capacity);\n      |                                            ^\ntests/test_integration.c:68:19: error: \u2018JC_ERR_OUT_OF_BOUNDS\u2019 undeclared (first use in this function)\n   68 |     assert(err == JC_ERR_OUT_OF_BOUNDS);\n      |                   ^~~~~~~~~~~~~~~~~~~~\ntests/test_integration.c:69:5: error: implicit declaration of function \u2018free\u2019 [-Wimplicit-function-declaration]\n   69 |     free(bad_code.instructions);\n      |     ^~~~\ntests/test_integration.c:1:1: note: include \u2018<stdlib.h>\u2019 or provide a declaration of \u2018free\u2019\n  +++ |+#include <stdlib.h>\n    1 | #stdio.h\ntests/test_integration.c:69:5: error: incompatible implicit declaration of built-in function \u2018free\u2019 [-Werror=builtin-declaration-mismatch]\n   69 |     free(bad_code.instructions);\n      |     ^~~~\ntests/test_integration.c:69:5: note: include \u2018<stdlib.h>\u2019 or provide a declaration of \u2018free\u2019\ntests/test_integration.c:69:18: error: request for member \u2018instructions\u2019 in something not a structure or union\n   69 |     free(bad_code.instructions);\n      |                  ^\ntests/test_integration.c:72:5: error: unknown type name \u2018JCEngine\u2019\n   72 |     JCEngine *arith_engine = jc_engine_create(false);\n      |     ^~~~~~~~\ntests/test_integration.c:72:47: error: \u2018false\u2019 undeclared (first use in this function)\n   72 |     JCEngine *arith_engine = jc_engine_create(false);\n      |                                               ^~~~~\ntests/test_integration.c:72:47: note: \u2018false\u2019 is defined in header \u2018<stdbool.h>\u2019; this is probably fixable by adding \u2018#include <stdbool.h>\u2019\ntests/test_integration.c:82:51: error: request for member \u2018code\u2019 in something not a structure or union\n   82 |     err = jc_assemble(arith_program, &arith_engine->code);\n      |                                                   ^~\ntests/test_integration.c:86:24: error: request for member \u2018vm\u2019 in something not a structure or union\n   86 |     assert(arith_engine->vm.regs[4] == 75);\n      |                        ^~\ntests/test_integration.c:87:24: error: request for member \u2018vm\u2019 in something not a structure or union\n   87 |     assert(arith_engine->vm.regs[5] == 300);\n      |                        ^~\ntests/test_integration.c:88:24: error: request for member \u2018vm\u2019 in something not a structure or union\n   88 |     assert(arith_engine->vm.regs[6] == 12);\n      |                        ^~\ntests/test_integration.c:91:5: error: unknown type name \u2018JCVMState\u2019\n   91 |     JCVMState test_vm;\n      |     ^~~~~~~~~\ntests/test_integration.c:92:5: error: implicit declaration of function \u2018jc_vm_init\u2019 [-Wimplicit-function-declaration]\n   92 |     jc_vm_init(&test_vm);\n      |     ^~~~~~~~~~\ntests/test_integration.c:93:12: error: request for member \u2018ip\u2019 in something not a structure or union\n   93 |     test_vm.ip = 9999;\n      |            ^\ntests/test_integration.c:94:5: error: unknown type name \u2018bool\u2019\n   94 |     bool dummy_jt;\n      |     ^~~~\ntests/test_integration.c:94:5: note: \u2018bool\u2019 is defined in header \u2018<stdbool.h>\u2019; this is probably fixable by adding \u2018#include <stdbool.h>\u2019\ntests/test_integration.c:95:11: error: implicit declaration of function \u2018jc_vm_step\u2019 [-Wimplicit-function-declaration]\n   95 |     err = jc_vm_step(&test_vm, &arith_engine->code, &dummy_jt);\n      |           ^~~~~~~~~~\ntests/test_integration.c:95:45: error: request for member \u2018code\u2019 in something not a structure or union\n   95 |     err = jc_vm_step(&test_vm, &arith_engine->code, &dummy_jt);\n      |                                             ^~\ntests/test_integration.c:99:12: error: request for member \u2018ip\u2019 in something not a structure or union\n   99 |     test_vm.ip = 0;\n      |            ^\ntests/test_integration.c:100:12: error: request for member \u2018halted\u2019 in something not a structure or union\n  100 |     test_vm.halted = true;\n      |            ^\ntests/test_integration.c:101:45: error: request for member \u2018code\u2019 in something not a structure or union\n  101 |     err = jc_vm_step(&test_vm, &arith_engine->code, &dummy_jt);\n      |                                             ^~\ntests/test_integration.c:102:19: error: \u2018JC_ERR_HALTED\u2019 undeclared (first use in this function)\n  102 |     assert(err == JC_ERR_HALTED);\n      |                   ^~~~~~~~~~~~~\ntests/test_integration.c:105:5: error: unknown type name \u2018JCExecMemory\u2019\n  105 |     JCExecMemory stress_mem;\n      |     ^~~~~~~~~~~~\ntests/test_integration.c:107:11: error: implicit declaration of function \u2018jc_exec_mem_alloc\u2019 [-Wimplicit-function-declaration]\n  107 |     err = jc_exec_mem_alloc(&stress_mem, 8192);\n      |           ^~~~~~~~~~~~~~~~~\ntests/test_integration.c:109:22: error: request for member \u2018size\u2019 in something not a structure or union\n  109 |     assert(stress_mem.size >= 8192);\n      |                      ^\ntests/test_integration.c:110:5: error: implicit declaration of function \u2018jc_exec_mem_free\u2019 [-Wimplicit-function-declaration]\n  110 |     jc_exec_mem_free(&stress_mem);\n      |     ^~~~~~~~~~~~~~~~\ntests/test_integration.c:111:22: error: request for member \u2018ptr\u2019 in something not a structure or union\n  111 |     assert(stress_mem.ptr == NULL);\n      |                      ^\ntests/test_integration.c:114:5: error: implicit declaration of function \u2018jc_engine_free\u2019 [-Wimplicit-function-declaration]\n  114 |     jc_engine_free(engine);\n      |     ^~~~~~~~~~~~~~\ntests/test_integration.c:14:17: error: unused variable \u2018fact_program\u2019 [-Werror=unused-variable]\n   14 |     const char *fact_program =\n      |                 ^~~~~~~~~~~~\ncc1: all warnings being treated as errors",
+        "     printf(\"Error: missing source file\\n\");\n      |             ^~~~~~\nsrc/main.c:76:13: note: include \u2018<stdio.h>\u2019 or provide a declaration of \u2018printf\u2019\nsrc/main.c:81:13: error: incompatible implicit declaration of built-in function \u2018printf\u2019 [-Werror=builtin-declaration-mismatch]\n   81 |             printf(\"Error: could not read file %s\\n\", argv[2]);\n      |             ^~~~~~\nsrc/main.c:81:13: note: include \u2018<stdio.h>\u2019 or provide a declaration of \u2018printf\u2019\nsrc/main.c:85:9: error: unknown type name \u2018JCEngine\u2019\n   85 |         JCEngine *engine = jc_engine_create(false);\n      |         ^~~~~~~~\nsrc/main.c:85:45: error: \u2018false\u2019 undeclared (first use in this function)\n   85 |         JCEngine *engine = jc_engine_create(false);\n      |                                             ^~~~~\nsrc/main.c:85:45: note: \u2018false\u2019 is defined in header \u2018<stdbool.h>\u2019; this is probably fixable by adding \u2018#include <stdbool.h>\u2019\nsrc/main.c:86:9: error: unknown type name \u2018JCError\u2019\n   86 |         JCError err = jc_assemble(src, &engine->code);\n      |         ^~~~~~~\nsrc/main.c:86:47: error: request for member \u2018code\u2019 in something not a structure or union\n   86 |         JCError err = jc_assemble(src, &engine->code);\n      |                                               ^~\nsrc/main.c:87:9: error: incompatible implicit declaration of built-in function \u2018free\u2019 [-Werror=builtin-declaration-mismatch]\n   87 |         free(src);\n      |         ^~~~\nsrc/main.c:87:9: note: include \u2018<stdlib.h>\u2019 or provide a declaration of \u2018free\u2019\nsrc/main.c:89:13: error: incompatible implicit declaration of built-in function \u2018printf\u2019 [-Werror=builtin-declaration-mismatch]\n   89 |             printf(\"Assembly Error: %s\\n\", jc_strerror(err));\n      |             ^~~~~~\nsrc/main.c:89:13: note: include \u2018<stdio.h>\u2019 or provide a declaration of \u2018printf\u2019\nsrc/main.c:89:38: error: format \u2018%s\u2019 expects argument of type \u2018char *\u2019, but argument 2 has type \u2018int\u2019 [-Werror=format=]\n   89 |             printf(\"Assembly Error: %s\\n\", jc_strerror(err));\n      |                                     ~^     ~~~~~~~~~~~~~~~~\n      |                                      |     |\n      |                                      |     int\n      |                                      char *\n      |                                     %d\nsrc/main.c:94:15: error: implicit declaration of function \u2018jc_verify\u2019 [-Wimplicit-function-declaration]\n   94 |         err = jc_verify(&engine->code);\n      |               ^~~~~~~~~\nsrc/main.c:94:32: error: request for member \u2018code\u2019 in something not a structure or union\n   94 |         err = jc_verify(&engine->code);\n      |                                ^~\nsrc/main.c:96:13: error: incompatible implicit declaration of built-in function \u2018printf\u2019 [-Werror=builtin-declaration-mismatch]\n   96 |             printf(\"Verification Failed: %s\\n\", jc_strerror(err));\n      |             ^~~~~~\nsrc/main.c:96:13: note: include \u2018<stdio.h>\u2019 or provide a declaration of \u2018printf\u2019\nsrc/main.c:96:43: error: format \u2018%s\u2019 expects argument of type \u2018char *\u2019, but argument 2 has type \u2018int\u2019 [-Werror=format=]\n   96 |             printf(\"Verification Failed: %s\\n\", jc_strerror(err));\n      |                                          ~^     ~~~~~~~~~~~~~~~~\n      |                                           |     |\n      |                                           |     int\n      |                                           char *\n      |                                          %d\nsrc/main.c:101:9: error: incompatible implicit declaration of built-in function \u2018printf\u2019 [-Werror=builtin-declaration-mismatch]\n  101 |         printf(\"Verification successful. Code block is safe.\\n\");\n      |         ^~~~~~\nsrc/main.c:101:9: note: include \u2018<stdio.h>\u2019 or provide a declaration of \u2018printf\u2019\nsrc/main.c:105:9: error: unknown type name \u2018JCEngine\u2019\n  105 |         JCEngine *engine = jc_engine_create(true);\n      |         ^~~~~~~~\nsrc/main.c:106:9: error: unknown type name \u2018JCError\u2019\n  106 |         JCError err = jc_exec_mem_alloc(&engine->exec_mem, 4096);\n      |         ^~~~~~~\nsrc/main.c:106:23: error: implicit declaration of function \u2018jc_exec_mem_alloc\u2019 [-Wimplicit-function-declaration]\n  106 |         JCError err = jc_exec_mem_alloc(&engine->exec_mem, 4096);\n      |                       ^~~~~~~~~~~~~~~~~\nsrc/main.c:106:48: error: request for member \u2018exec_mem\u2019 in something not a structure or union\n  106 |         JCError err = jc_exec_mem_alloc(&engine->exec_mem, 4096);\n      |                                                ^~\nsrc/main.c:108:13: error: incompatible implicit declaration of built-in function \u2018printf\u2019 [-Werror=builtin-declaration-mismatch]\n  108 |             printf(\"JIT memory alloc failed: %s\\n\", jc_strerror(err));\n      |             ^~~~~~\nsrc/main.c:108:13: note: include \u2018<stdio.h>\u2019 or provide a declaration of \u2018printf\u2019\nsrc/main.c:108:47: error: format \u2018%s\u2019 expects argument of type \u2018char *\u2019, but argument 2 has type \u2018int\u2019 [-Werror=format=]\n  108 |             printf(\"JIT memory alloc failed: %s\\n\", jc_strerror(err));\n      |                                              ~^     ~~~~~~~~~~~~~~~~\n      |                                               |     |\n      |                                               |     int\n      |                                               char *\n      |                                              %d\nsrc/main.c:112:9: error: incompatible implicit declaration of built-in function \u2018printf\u2019 [-Werror=builtin-declaration-mismatch]\n  112 |         printf(\"Successfully allocated executable memory page at %p\\n\", engine->exec_mem.ptr);\n      |         ^~~~~~\nsrc/main.c:112:9: note: include \u2018<stdio.h>\u2019 or provide a declaration of \u2018printf\u2019\nsrc/main.c:112:79: error: request for member \u2018exec_mem\u2019 in something not a structure or union\n  112 |         printf(\"Successfully allocated executable memory page at %p\\n\", engine->exec_mem.ptr);\n      |                                                                               ^~\nsrc/main.c:113:15: error: implicit declaration of function \u2018jc_exec_mem_protect\u2019 [-Wimplicit-function-declaration]\n  113 |         err = jc_exec_mem_protect(&engine->exec_mem, true);\n      |               ^~~~~~~~~~~~~~~~~~~\nsrc/main.c:113:42: error: request for member \u2018exec_mem\u2019 in something not a structure or union\n  113 |         err = jc_exec_mem_protect(&engine->exec_mem, true);\n      |                                          ^~\nsrc/main.c:115:52: error: format \u2018%s\u2019 expects argument of type \u2018char *\u2019, but argument 2 has type \u2018int\u2019 [-Werror=format=]\n  115 |             printf(\"JIT memory protection failed: %s\\n\", jc_strerror(err));\n      |                                                   ~^     ~~~~~~~~~~~~~~~~\n      |                                                    |     |\n      |                                                    |     int\n      |                                                    char *\n      |                                                   %d\ncc1: all warnings being treated as errors"
+      ]
+    },
+    {
+      "action": "regenerated systems project with bounded validation feedback",
+      "attempt": 2,
+      "failure_classes": [
+        "BUILD_FAILURE",
+        "BUILD_FAILURE"
+      ],
+      "summaries": [
+        "tests/test_integration.c: In function \u2018main\u2019:\ntests/test_integration.c:68:28: error: ISO C forbids conversion of object pointer to function pointer type [-Werror=pedantic]\n   68 |     uint64_t (*fn)(void) = (uint64_t (*)(void))jit_engine->exec_mem.ptr;\n      |                            ^\ncc1: all warnings being treated as errors",
+        "src/main.c: In function \u2018main\u2019:\nsrc/main.c:80:38: error: ISO C forbids conversion of object pointer to function pointer type [-Werror=pedantic]\n   80 |         uint64_t (*jit_func)(void) = (uint64_t (*)(void))engine->exec_mem.ptr;\n      |                                      ^\ncc1: all warnings being treated as errors"
+      ]
+    },
+    {
+      "action": "regenerated systems project with bounded validation feedback",
+      "attempt": 3,
+      "failure_classes": [
+        "BUILD_FAILURE",
+        "BUILD_FAILURE",
+        "BUILD_FAILURE"
+      ],
+      "summaries": [
+        "src/engine.c: In function \u2018engine_reset\u2019:\nsrc/engine.c:29:18: error: \u2018JitEngine\u2019 has no member named \u2018regs\u2019\n   29 |     memset(engine->regs, 0, sizeof(engine->regs));\n      |                  ^~\nsrc/engine.c:29:42: error: \u2018JitEngine\u2019 has no member named \u2018regs\u2019\n   29 |     memset(engine->regs, 0, sizeof(engine->regs));\n      |                                          ^~",
+        "src/engine.c: In function \u2018engine_reset\u2019:\nsrc/engine.c:29:18: error: \u2018JitEngine\u2019 has no member named \u2018regs\u2019\n   29 |     memset(engine->regs, 0, sizeof(engine->regs));\n      |                  ^~\nsrc/engine.c:29:42: error: \u2018JitEngine\u2019 has no member named \u2018regs\u2019\n   29 |     memset(engine->regs, 0, sizeof(engine->regs));\n      |                                          ^~",
+        "src/engine.c: In function \u2018engine_reset\u2019:\nsrc/engine.c:29:18: error: \u2018JitEngine\u2019 has no member named \u2018regs\u2019\n   29 |     memset(engine->regs, 0, sizeof(engine->regs));\n      |                  ^~\nsrc/engine.c:29:42: error: \u2018JitEngine\u2019 has no member named \u2018regs\u2019\n   29 |     memset(engine->regs, 0, sizeof(engine->regs));\n      |                                          ^~"
+      ]
+    },
+    {
+      "action": "regenerated systems project with bounded validation feedback",
+      "attempt": 4,
+      "failure_classes": [
+        "BUILD_FAILURE",
+        "BUILD_FAILURE",
+        "BUILD_FAILURE"
+      ],
+      "summaries": [
+        "src/engine.c: In function \u2018engine_verify\u2019:\nsrc/engine.c:49:10: error: variable \u2018reg_init\u2019 set but not used [-Werror=unused-but-set-variable]\n   49 |     bool reg_init[JIT_REG_COUNT];\n      |          ^~~~~~~~\ncc1: all warnings being treated as errors",
+        "src/engine.c: In function \u2018engine_verify\u2019:\nsrc/engine.c:49:10: error: variable \u2018reg_init\u2019 set but not used [-Werror=unused-but-set-variable]\n   49 |     bool reg_init[JIT_REG_COUNT];\n      |          ^~~~~~~~\ncc1: all warnings being treated as errors",
+        "src/engine.c: In function \u2018engine_verify\u2019:\nsrc/engine.c:49:10: error: variable \u2018reg_init\u2019 set but not used [-Werror=unused-but-set-variable]\n   49 |     bool reg_init[JIT_REG_COUNT];\n      |          ^~~~~~~~\ncc1: all warnings being treated as errors"
+      ]
+    },
+    {
+      "action": "regenerated systems project with bounded validation feedback",
+      "attempt": 5,
+      "failure_classes": [
+        "TEST_FAILURE"
+      ],
+      "summaries": [
+        "test_integration: tests/test_integration.c:34: main: Assertion `engine->vm.registers[0] == 3' failed."
+      ]
+    }
+  ],
+  "selected_idea": {
+    "category": "compiler",
+    "keywords": [
+      "systems-engineering",
+      "jit-compiler",
+      "bytecode-verifier",
+      "c11",
+      "virtual-machine"
+    ],
+    "major_features": [
+      "Custom RISC assembler parsing 64-bit instruction words into binary bytecode streams",
+      "Static bytecode verifier validating register initialization, stack bounds, and directed acyclic control-flow jumps",
+      "Register-based VM interpreter with 16 general-purpose 64-bit registers and instruction pointer registers",
+      "Executable memory page manager allocating and protecting memory blocks using OS-native mmap flags",
+      "Hot-spot execution profiler tracking loop execution frequencies to trigger JIT compilation thresholds",
+      "Lightweight JIT compiler translating virtual RISC opcodes directly into host x86_64 machine code instructions",
+      "Interactive step debugger with register inspection, breakpoint injection, and live memory disassembly",
+      "Deterministic verification harness testing boundary edge cases, corrupted instruction words, and illegal stack accesses"
+    ],
+    "name": "JitCore VM",
+    "pain": "Developers struggle to understand how machine instructions are built in memory, how executable memory pages are safely managed, and how bytecode verifiers prove type/control-flow safety prior to execution.",
+    "problem": "High-level runtimes hide the mechanics of native code generation, while existing JIT engines like V8 or LLVM are millions of lines of C++ code, making it impossible to learn or experiment with assembly emission and register verification locally.",
+    "slug": "jit-core-vm",
+    "solution": "A zero-dependency C11 register-based virtual machine and static bytecode verifier featuring a custom RISC assembler, host memory-mapped executable page manager (mmap/VirtualAlloc), hot-spot execution profiler, and lightweight x86_64 JIT compiler.",
+    "target_user": "Systems programmers and compiler developers looking to understand low-level instruction verification, dynamic bytecode compilation, and register allocation mechanics without massive dependencies.",
+    "technology": "C11",
+    "verification": "Deterministic unit and integration tests asserting exact register states post-execution, static AST jump-boundary validation, executable page protection checks, and graceful error trapping on malformed opcode byte sequences or division-by-zero traps."
+  },
+  "slug": "jit-core-vm",
+  "standalone_status": "PENDING",
+  "target_user": "Systems programmers and compiler developers looking to understand low-level instruction verification, dynamic bytecode compilation, and register allocation mechanics without massive dependencies.",
+  "technology": "C11",
+  "timestamp": "2026-12-06T10:59:38.005041+00:00",
+  "validation_profile": "hard-systems-v1",
+  "validation_results": [
+    {
+      "command": [
+        "factory",
+        "static-product-check"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": "systems-c architecture, depth, safety and documentation gates passed"
+    },
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "src",
+        "src/engine.c",
+        "tests/test_engine.c",
+        "-o",
+        "build/test_engine"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "command": [
+        "./build/test_engine"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": "Running engine unit tests...\nAll engine unit tests passed successfully."
+    },
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "src",
+        "src/engine.c",
+        "tests/test_integration.c",
+        "-o",
+        "build/test_integration"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": ""
+    },
+    {
+      "command": [
+        "./build/test_integration"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": "Running engine integration tests...\nAll engine integration tests passed successfully."
+    },
+    {
+      "command": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "src",
+        "src/engine.c",
+        "src/main.c",
+        "-o",
+        "build/app"
+      ],
+      "critical": true,
+      "exit_code": 0,
+      "failure_class": null,
+      "status": "PASS",
+      "summary": ""
+    }
+  ]
+}

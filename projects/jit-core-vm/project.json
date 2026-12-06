@@ -1,0 +1,31 @@
+{
+  "name": "JitCore VM",
+  "slug": "jit-core-vm",
+  "target_user": "Systems programmers and compiler developers looking to understand low-level instruction verification, dynamic bytecode compilation, and register allocation mechanics without massive dependencies.",
+  "problem": "High-level runtimes hide the mechanics of native code generation, while existing JIT engines like V8 or LLVM are millions of lines of C++ code, making it impossible to learn or experiment with assembly emission and register verification locally.",
+  "pain": "Developers struggle to understand how machine instructions are built in memory, how executable memory pages are safely managed, and how bytecode verifiers prove type/control-flow safety prior to execution.",
+  "solution": "A zero-dependency C11 register-based virtual machine and static bytecode verifier featuring a custom RISC assembler, host memory-mapped executable page manager (mmap/VirtualAlloc), hot-spot execution profiler, and lightweight x86_64 JIT compiler.",
+  "verification": "Deterministic unit and integration tests asserting exact register states post-execution, static AST jump-boundary validation, executable page protection checks, and graceful error trapping on malformed opcode byte sequences or division-by-zero traps.",
+  "category": "compiler",
+  "keywords": [
+    "systems-engineering",
+    "jit-compiler",
+    "bytecode-verifier",
+    "c11",
+    "virtual-machine"
+  ],
+  "major_features": [
+    "Custom RISC assembler parsing 64-bit instruction words into binary bytecode streams",
+    "Static bytecode verifier validating register initialization, stack bounds, and directed acyclic control-flow jumps",
+    "Register-based VM interpreter with 16 general-purpose 64-bit registers and instruction pointer registers",
+    "Executable memory page manager allocating and protecting memory blocks using OS-native mmap flags",
+    "Hot-spot execution profiler tracking loop execution frequencies to trigger JIT compilation thresholds",
+    "Lightweight JIT compiler translating virtual RISC opcodes directly into host x86_64 machine code instructions",
+    "Interactive step debugger with register inspection, breakpoint injection, and live memory disassembly",
+    "Deterministic verification harness testing boundary edge cases, corrupted instruction words, and illegal stack accesses"
+  ],
+  "technology": "C11",
+  "factory_profile": "systems-c",
+  "difficulty": "HARD_OR_EXTREME",
+  "truth_policy": "Only validated behavior may be claimed as working."
+}
